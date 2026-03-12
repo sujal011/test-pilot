@@ -1,0 +1,22 @@
+export const C = {
+  navy: "#0a1628",
+  blue: "#1a56e8",
+  blueMid: "#2563eb",
+  blueLight: "#3b82f6",
+  bluePale: "#dbeafe",
+  blueFaint: "#eff6ff",
+  white: "#ffffff",
+  slate: "#f8faff",
+  border: "#bfdbfe",
+  borderDark: "#93c5fd",
+  text: "#0f172a",
+  textMid: "#334155",
+  textMuted: "#64748b",
+  success: "#059669",
+  successBg: "#ecfdf5",
+  error: "#dc2626",
+  errorBg: "#fef2f2",
+  warn: "#d97706",
+  warnBg: "#fffbeb",
+};
+

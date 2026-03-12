@@ -1,0 +1,84 @@
+⭐ User Story: Sign-Up Form Creation
+User Story
+As a new user,
+I want to create an account by filling out the sign‑up form,
+so that I can access the application’s features that require authentication.
+
+⭐ Feature Description
+A sign‑up interface that allows users to register by entering their personal details (first name, last name, email, password, and confirm password), with validation and error handling.
+
+⭐ Acceptance Criteria
+1. Form Fields
+• The form must display the following fields: 
+	• First Name (Text)
+	• Last Name (Text)
+	• Email (Email format)
+	• Password (Password type, masked)
+	• Confirm Password (Password type, masked)
+	• Submit button labeled “SignUp”
+
+2. Field Validations
+• First Name
+	• Mandatory
+	• Min 2 characters
+	• Should allow only alphabets
+• Last Name
+	• Mandatory
+	• Min 2 characters
+	• Should allow only alphabets
+• Email
+	• Mandatory
+	• Must be in valid email format (e.g., example@domain.com)
+	• Must be unique (no previously registered email)
+• Password
+	• Mandatory
+	• Minimum 8 characters
+	• Must contain: 
+		• At least 1 uppercase letter
+		• At least 1 lowercase letter
+		• At least 1 number
+		• At least 1 special character
+• Confirm Password
+	• Mandatory
+	• Must exactly match the Password field
+
+3. Password Visibility Toggle
+• A visibility icon must be shown for both password fields.
+• Clicking the icon should toggle between show/hide password text.
+
+4. Form Behavior
+• The SignUp button should be enabled only when: 
+	• All required fields are filled
+	• All validations pass
+• On submission: 
+	• System must validate all inputs
+	• If invalid: 
+		• Show error messages below or near respective fields
+	• If valid: 
+		• Create new user entry
+		• Redirect to login page OR show success message (based on project requirement)
+
+5. Error Handling
+• Display user‑friendly error messages such as: 
+	• “First name is required.”
+	• “Please enter a valid email.”
+	• “Passwords do not match.”
+	• “Password must contain at least 8 characters with upper, lower, number, and special character.”
+
+⭐ Non‑Functional Requirements
+• The form UI should be responsive on all device sizes.
+• Fields must be accessible with: 
+	• Keyboard navigation
+	• Screen readers
+• All input data should be sent over secure (HTTPS) connections.
+• Passwords must be encrypted before storing in the database.
+
+⭐ Success Scenario
+1. User enters valid first name, last name, email, and matching passwords.
+2. User clicks SignUp.
+3. System validates details and registers the user.
+4. User receives success feedback and is redirected as intended.
+
+⭐ Alternate Scenario
+• User enters invalid or incomplete data.
+• System highlights fields with errors and prevents submission.
