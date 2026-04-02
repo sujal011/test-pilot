@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Testpilot - Project View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0066FF",
+                        "background-light": "#F4F5F7",
+                        "background-dark": "#101722",
+                        "surface": "#FFFFFF",
+                        "text-main": "#111827",
+                        "text-muted": "#6B7280",
+                        "border-color": "#E5E7EB",
+                        "success": "#10B981",
+                        "error": "#EF4444",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "4px",
+                        "sm": "4px",
+                        "md": "6px",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+<body class="bg-background-light text-text-main h-screen flex overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-[240px] bg-surface border-r border-border-color flex flex-col shrink-0 h-full">
+<div class="h-16 flex items-center px-6 border-b border-border-color">
+<div class="flex items-center gap-3">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path>
+</svg>
+</div>
+<h1 class="font-bold text-lg tracking-tight">Testpilot</h1>
+</div>
+</div>
+<div class="p-4 flex-1 overflow-y-auto">
+<div class="mb-6">
+<div class="text-xs font-semibold text-text-muted uppercase tracking-wider mb-3 px-2">Project</div>
+<div class="flex items-center gap-2 px-2 py-1.5 mb-4">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-medium text-sm">Core App</span>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded bg-primary/10 text-primary font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">list_alt</span>
+                    User Stories
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-text-muted hover:bg-gray-50 hover:text-text-main font-medium text-sm transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+                    Run History
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-text-muted hover:bg-gray-50 hover:text-text-main font-medium text-sm transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                    Settings
+                </a>
+</nav>
+</div>
+<div class="p-4 border-t border-border-color">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-gray-200 bg-cover bg-center" data-alt="User avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDAVG-5EK1j-QGHLfmoM6qaoSUbQD1MCdDm3GbNVV-pSLrTnE7oOwM2BhmuGDBslrx7-ZGAEbSDAlpsa5azvmMtd-xugV-qNJtEfz-jyx9pY3WUzvnuhgMmBerX_TRxDK81F3fr7iYWICEGFJ67l1im4zoSa7gpHoVZRIjnpaNUcAR4LR82bdDRjEp6T6zeeGZMz5bIAXYbmLvwK2wGQFPeoT_jjC64mYhNpKgpcf9A-jh1qla7hTQ4K91yOPMa-nvL74q81L8lJ3lI');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-medium leading-none">Alex QA</span>
+<span class="text-xs text-text-muted mt-1">Workspace Admin</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- Top Nav / Breadcrumb -->
+<header class="h-16 bg-surface border-b border-border-color flex items-center justify-between px-8 shrink-0">
+<div class="flex items-center text-sm font-medium text-text-muted">
+<span class="hover:text-text-main cursor-pointer">Projects</span>
+<span class="mx-2 material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-text-main">Core App</span>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto p-8">
+<div class="max-w-[1080px] mx-auto">
+<!-- Page Header & Metrics -->
+<div class="flex items-end justify-between mb-8">
+<div>
+<h2 class="text-3xl font-bold tracking-tight mb-2">User Stories</h2>
+<p class="text-text-muted text-sm">Manage and execute test flows for Core App.</p>
+</div>
+<div class="flex items-center gap-6">
+<!-- Coverage Metric -->
+<div class="bg-surface border border-border-color rounded p-3 flex items-center gap-4 min-w-[200px]">
+<div>
+<div class="text-xs text-text-muted font-medium uppercase tracking-wider mb-1">Coverage</div>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-success">85%</span>
+<span class="text-sm text-text-muted">Passed</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full border-4 border-success/20 border-t-success flex items-center justify-center ml-auto">
+<span class="material-symbols-outlined text-success text-[18px]">done_all</span>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded font-medium text-sm flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                            New Story
+                        </button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-surface border border-border-color rounded overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border-color bg-gray-50/50 text-xs font-semibold text-text-muted uppercase tracking-wider">
+<th class="p-4 font-medium w-20">ID</th>
+<th class="p-4 font-medium">Story Title</th>
+<th class="p-4 font-medium">Base URL</th>
+<th class="p-4 font-medium text-center w-24">Cases</th>
+<th class="p-4 font-medium w-40">Success Rate</th>
+<th class="p-4 font-medium text-right w-24">Action</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<!-- Row 1 -->
+<tr class="border-b border-border-color hover:bg-gray-50 transition-colors group">
+<td class="p-4 font-mono text-text-muted">ST-01</td>
+<td class="p-4 font-medium text-text-main cursor-pointer hover:text-primary">User Registration Flow</td>
+<td class="p-4 text-text-muted font-mono text-xs">https://app.example.com/signup</td>
+<td class="p-4 text-center">4</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-border-color rounded-full overflow-hidden">
+<div class="h-full bg-success w-[100%]"></div>
+</div>
+<span class="text-xs font-medium w-8 text-right text-success">100%</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-text-muted hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-border-color hover:bg-gray-50 transition-colors group">
+<td class="p-4 font-mono text-text-muted">ST-02</td>
+<td class="p-4 font-medium text-text-main cursor-pointer hover:text-primary">Checkout Process - Credit Card</td>
+<td class="p-4 text-text-muted font-mono text-xs">https://app.example.com/checkout</td>
+<td class="p-4 text-center">6</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-border-color rounded-full overflow-hidden">
+<div class="h-full bg-error w-[66%]"></div>
+</div>
+<span class="text-xs font-medium w-8 text-right text-error">66%</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-text-muted hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-border-color hover:bg-gray-50 transition-colors group">
+<td class="p-4 font-mono text-text-muted">ST-03</td>
+<td class="p-4 font-medium text-text-main cursor-pointer hover:text-primary">Profile Settings Update</td>
+<td class="p-4 text-text-muted font-mono text-xs">https://app.example.com/settings</td>
+<td class="p-4 text-center">2</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium text-text-muted italic bg-gray-100 px-2 py-0.5 rounded">Not run</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-text-muted hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-gray-50 transition-colors group">
+<td class="p-4 font-mono text-text-muted">ST-04</td>
+<td class="p-4 font-medium text-text-main cursor-pointer hover:text-primary">Password Reset via Email</td>
+<td class="p-4 text-text-muted font-mono text-xs">https://app.example.com/forgot</td>
+<td class="p-4 text-center">3</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-border-color rounded-full overflow-hidden">
+<div class="h-full bg-success w-[100%]"></div>
+</div>
+<span class="text-xs font-medium w-8 text-right text-success">100%</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-text-muted hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State Example (Commented out, but structure provided) -->
+<!-- 
+                <div class="border-2 border-dashed border-border-color rounded-lg p-12 flex flex-col items-center justify-center text-center bg-surface mt-8">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
+                        <span class="material-symbols-outlined text-[32px]">route</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">No user stories yet</h3>
+                    <p class="text-text-muted mb-6 max-w-sm">Define your first user flow to generate AI test cases and start verifying your application.</p>
+                    <button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded font-medium text-sm flex items-center gap-2 transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">add</span>
+                        Create First Story
+                    </button>
+                </div> 
+                -->
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Testpilot - Projects Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#0d69f2",
+              "background-light": "#F4F5F7",
+              "background-dark": "#101722",
+              "surface": "#FFFFFF",
+              "text-main": "#111827",
+              "text-muted": "#6B7280",
+              "border-color": "#E5E7EB",
+              "success": "#10B981",
+              "error": "#EF4444",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "4px",
+              "sm": "4px",
+              "md": "6px",
+              "lg": "0.25rem",
+              "xl": "0.5rem",
+              "full": "0.75rem"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F4F5F7;
+            color: #111827;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-hover:hover {
+            border-color: #9CA3AF;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main font-display min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-border-color bg-surface px-10 h-16">
+<div class="flex items-center gap-4">
+<div class="text-primary flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-size: 24px;">rocket_launch</span>
+</div>
+<h2 class="text-text-main text-xl font-bold leading-tight tracking-[-0.02em]">Testpilot</h2>
+</div>
+<div class="flex flex-1 justify-end items-center gap-6">
+<button class="flex items-center justify-center rounded-sm h-10 px-4 bg-primary text-white text-sm font-bold leading-normal transition-colors hover:bg-primary/90">
+                New Project
+            </button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8 border border-border-color" data-alt="User Profile Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCTeg7iHxGFkdvqg-yPv17Pn3UodD2tdyjfgs7BPMWBePKFnTOT_yrLv62C9PfRJU7-cXC3PfZZl8__II_dMWQICKUsOtPEVvGN6E7W-wslU4HWoxR2eVqcKLn1XZCjeRlDsnEwsbP3GinDsyr6IZR-LqSB_KR1hsrjk5CLafn150u2RrFdGGp4XeV_TJEfbOK1yz8K6m1s9IbOjd1aebiiuqtPwFB59H5ouqXb545ZVhgDwqdy5uvqCzGUK5NoJ4g_pg_pgO7uXBft");'></div>
+</div>
+</header>
+<!-- Main Container -->
+<main class="max-w-[1200px] mx-auto px-6 py-8 flex flex-col gap-10">
+<!-- Projects Section -->
+<section class="flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h1 class="text-text-main text-2xl font-bold tracking-[-0.02em]">Projects</h1>
+</div>
+<!-- Project Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface border border-border-color rounded-sm p-6 flex flex-col gap-4 cursor-pointer card-hover transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<h3 class="text-text-main text-lg font-bold leading-tight">E-Commerce Checkout</h3>
+<p class="text-text-muted text-sm font-medium">24 Stories</p>
+</div>
+<div class="flex items-center justify-center w-6 h-6 rounded-full bg-success/10 text-success">
+<span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-border-color flex items-center justify-between text-sm">
+<span class="text-text-muted">Last run: 2 hours ago</span>
+<span class="text-success font-medium flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-success"></span> Passed</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface border border-border-color rounded-sm p-6 flex flex-col gap-4 cursor-pointer card-hover transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<h3 class="text-text-main text-lg font-bold leading-tight">Admin Dashboard</h3>
+<p class="text-text-muted text-sm font-medium">12 Stories</p>
+</div>
+<div class="flex items-center justify-center w-6 h-6 rounded-full bg-error/10 text-error">
+<span class="material-symbols-outlined" style="font-size: 16px;">error</span>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-border-color flex items-center justify-between text-sm">
+<span class="text-text-muted">Last run: 5 hours ago</span>
+<span class="text-error font-medium flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-error"></span> Failed</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface border border-border-color rounded-sm p-6 flex flex-col gap-4 cursor-pointer card-hover transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<h3 class="text-text-main text-lg font-bold leading-tight">User Onboarding</h3>
+<p class="text-text-muted text-sm font-medium">8 Stories</p>
+</div>
+<div class="flex items-center justify-center w-6 h-6 rounded-full bg-success/10 text-success">
+<span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-border-color flex items-center justify-between text-sm">
+<span class="text-text-muted">Last run: 1 day ago</span>
+<span class="text-success font-medium flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-success"></span> Passed</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Activity Section -->
+<section class="flex flex-col gap-6">
+<div class="flex items-center justify-between border-b border-border-color pb-4">
+<h2 class="text-text-main text-xl font-bold tracking-[-0.02em]">Recent Activity</h2>
+<button class="text-primary text-sm font-medium hover:underline">View All</button>
+</div>
+<div class="bg-surface border border-border-color rounded-sm overflow-hidden">
+<table class="w-full text-left text-sm whitespace-nowrap">
+<thead class="bg-background-light border-b border-border-color text-text-muted">
+<tr>
+<th class="px-6 py-3 font-medium">Test Name</th>
+<th class="px-6 py-3 font-medium">Project</th>
+<th class="px-6 py-3 font-medium">Duration</th>
+<th class="px-6 py-3 font-medium">Status</th>
+<th class="px-6 py-3 font-medium text-right">Time</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-color">
+<tr class="hover:bg-background-light/50 transition-colors">
+<td class="px-6 py-4 font-medium text-text-main">Guest Checkout Flow</td>
+<td class="px-6 py-4 text-text-muted">E-Commerce Checkout</td>
+<td class="px-6 py-4 text-text-muted">45s</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-1 rounded-sm text-xs font-medium bg-success/10 text-success border border-success/20">
+                                    Pass
+                                </span>
+</td>
+<td class="px-6 py-4 text-right text-text-muted">10 mins ago</td>
+</tr>
+<tr class="hover:bg-background-light/50 transition-colors">
+<td class="px-6 py-4 font-medium text-text-main">Admin Login &amp; RBAC</td>
+<td class="px-6 py-4 text-text-muted">Admin Dashboard</td>
+<td class="px-6 py-4 text-text-muted">1m 12s</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-1 rounded-sm text-xs font-medium bg-error/10 text-error border border-error/20">
+                                    Fail
+                                </span>
+</td>
+<td class="px-6 py-4 text-right text-text-muted">2 hours ago</td>
+</tr>
+<tr class="hover:bg-background-light/50 transition-colors">
+<td class="px-6 py-4 font-medium text-text-main">New User Signup Form</td>
+<td class="px-6 py-4 text-text-muted">User Onboarding</td>
+<td class="px-6 py-4 text-text-muted">30s</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-1 rounded-sm text-xs font-medium bg-success/10 text-success border border-success/20">
+                                    Pass
+                                </span>
+</td>
+<td class="px-6 py-4 text-right text-text-muted">5 hours ago</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</body></html>

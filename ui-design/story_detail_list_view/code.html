@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Testpilot - Story Detail / Generator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0066FF",
+                        "background-light": "#F4F5F7",
+                        "background-dark": "#101722",
+                        "surface": "#FFFFFF",
+                        "text-main": "#111827",
+                        "text-muted": "#6B7280",
+                        "border-color": "#E5E7EB",
+                        "ai-accent": "#0066FF",
+                        "feature-bg": "#EFF6FF",
+                        "feature-border": "#DBEAFE",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "4px",
+                        "sm": "4px",
+                        "md": "6px",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F4F5F7;
+            color: #111827;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-text-main flex flex-col font-display">
+<!-- TopNavBar -->
+<div class="relative flex h-auto w-full flex-col bg-white group/design-root overflow-x-hidden border-b border-border-color">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-8 md:px-40 flex flex-1 justify-center py-0">
+<div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap px-0 py-3">
+<div class="flex items-center gap-4 text-[#0d131c]">
+<div class="size-5 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-[#0d131c] text-[20px] font-bold leading-tight tracking-[-0.015em]">Testpilot</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8 border border-border-color" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDPqThT5N8achqEuwsHNgXsd0GAZ8BX7yYTDeM953zmQEfjw_ynwQCSs04uKh_o56gQ43qBR7uqRCl7CtlaJwBUN_-cJTp2kwNCthwCjmf0O0_9M14titXw2nIgfMp17Tpvv4WvqyhYq1ATx-zqlIkAvR4uXbOIU5u75PQSGaD-h6369ITiqEiEEtjB3HT7uC7lAa_C9PiRMRd5tLFFrzo_a_4cj-zDBaa10YguN3qUlu2D2rmOi2elT8KQ3hhNsLRrn9HzRW4vxBsr");'></div>
+</div>
+</header>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col items-center py-8 px-8">
+<div class="max-w-[1000px] w-full flex flex-col gap-8">
+<!-- User Story Header Section -->
+<div class="flex flex-col md:flex-row items-start justify-between gap-6">
+<div class="flex flex-col gap-4 max-w-[700px]">
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1 text-primary font-medium text-sm hover:underline">
+<span class="material-symbols-outlined text-[18px]">west</span> Back
+                        </button>
+</div>
+<div>
+<p class="text-xs font-bold text-text-muted uppercase tracking-wider mb-2">User Story</p>
+<h1 class="text-2xl font-bold leading-tight text-text-main">
+                            As a new user, I want to create an account by filling out the sign-up form, so that I can access the application’s features that require authentication.
+                        </h1>
+<a class="inline-flex items-center gap-1.5 text-primary text-sm mt-3 hover:underline" href="#">
+<span class="material-symbols-outlined text-[16px]">link</span>
+                            https://app.example.com/signup
+                        </a>
+</div>
+</div>
+<button class="flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors shadow-sm whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+                    Generate Tests
+                </button>
+</div>
+<!-- Feature Description Card -->
+<div class="bg-feature-bg border border-feature-border rounded-xl p-6 flex gap-3">
+<span class="material-symbols-outlined text-yellow-400 text-[24px] shrink-0">star_rate</span>
+<p class="text-sm leading-relaxed text-text-main">
+<span class="font-bold">Feature Description</span> A sign-up interface that allows users to register by entering their personal details (first name, last name, email, password, and confirm password), with validation and error handling.
+                </p>
+</div>
+<!-- Test Cases Section -->
+<div class="flex flex-col gap-4">
+<h2 class="text-lg font-bold text-text-main">Test Cases (10)</h2>
+<div class="flex flex-col gap-3">
+<!-- Test Case Card 1 -->
+<div class="group bg-white border border-border-color rounded-xl p-6 flex justify-between items-center hover:border-primary transition-all cursor-pointer shadow-sm">
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-bold text-text-main">Successful account creation with valid inputs</h3>
+<p class="text-sm text-text-muted">Verify that a new user can create an account using valid first name, last name, email, and matching passwords.</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-xs font-medium text-text-muted whitespace-nowrap">10 steps</span>
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Test Case Card 2 -->
+<div class="group bg-white border border-border-color rounded-xl p-6 flex justify-between items-center hover:border-primary transition-all cursor-pointer shadow-sm">
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-bold text-text-main">Sign-up fails when last name is missing</h3>
+<p class="text-sm text-text-muted">Validate that the last name field cannot be left blank.</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-xs font-medium text-text-muted whitespace-nowrap">9 steps</span>
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Test Case Card 3 -->
+<div class="group bg-white border border-border-color rounded-xl p-6 flex justify-between items-center hover:border-primary transition-all cursor-pointer shadow-sm">
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-bold text-text-main">Sign-up fails when email is missing</h3>
+<p class="text-sm text-text-muted">Check that the email field is mandatory.</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-xs font-medium text-text-muted whitespace-nowrap">9 steps</span>
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Placeholder for more items -->
+<div class="text-center py-4">
+<button class="text-primary font-bold text-sm hover:underline">View 7 more cases</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

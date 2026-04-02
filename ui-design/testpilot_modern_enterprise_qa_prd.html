@@ -1,0 +1,197 @@
+# Testpilot - Modern Enterprise QA
+
+## Product Overview
+
+**The Pitch:** Testpilot bridges the gap between human-readable user stories and automated browser testing. By leveraging LLMs to generate test cases and streaming live CLI execution via WebSockets, QA teams can orchestrate complex, agentic UI tests with total visibility. 
+
+**For:** QA engineers, product managers, and developers who need to verify complex user flows without writing brittle automation scripts.
+
+**Device:** desktop
+
+**Design Direction:** A hyper-crisp, high-contrast interface blending enterprise software structure with developer tool utility. Think aviation dashboard meets code editor.
+
+**Inspired by:** Linear, Vercel
+
+---
+
+## Screens
+
+- **Projects Dashboard:** High-level view of workspaces and recent test runs
+- **Project View:** List of user stories and overall test coverage metrics
+- **Story Detail / Generator:** Input area for story details and LLM test case generation results
+- **Execution Console:** Split-pane view mapping human test steps to live WebSocket CLI streams
+- **Run History:** Table of past executions with pass/fail metrics and execution summaries
+
+---
+
+## Key Flows
+
+**Generate & Run Test:** From story to execution
+
+1. User is on Story Detail -> sees story requirements and "Generate Tests" CTA
+2. User clicks `Generate Tests` -> LLM populates test cases with human-readable steps
+3. User clicks `Run Test` on a case -> navigates to Execution Console
+4. Execution Console opens -> split-pane shows step-by-step human checklist on left, live streaming `agent-browser` terminal on right
+5. Test completes -> status updates to `Pass`, Run History records summary
+
+---
+
+<details>
+<summary>Design System</summary>
+
+## Color Palette
+
+- **Primary:** `#0066FF` - Buttons, active tabs, primary actions
+- **Background:** `#F4F5F7` - App background, deep hierarchy separation
+- **Surface:** `#FFFFFF` - Primary cards, panels, split panes
+- **Text:** `#111827` - Headings, core reading content
+- **Muted:** `#6B7280` - Secondary text, borders (`#E5E7EB`), placeholders
+- **Accent/Terminal:** `#0A0A0A` - Terminal background, CLI streams
+- **Success:** `#10B981` - Passed tests, successful steps
+- **Error:** `#EF4444` - Failed tests, blocked steps
+
+## Typography
+
+Distinctive geometric sans for UI, precise monospaced for terminal.
+
+- **Headings:** `Plus Jakarta Sans`, 700, 24-32px, tracking -0.02em
+- **Body:** `Plus Jakarta Sans`, 500, 14px, leading 1.5
+- **Small text:** `Plus Jakarta Sans`, 500, 12px, uppercase tracking 0.05em
+- **Terminal/Code:** `JetBrains Mono`, 400, 13px, leading 1.6
+
+**Style notes:** Razor-sharp borders (`1px solid #E5E7EB`), minimal border radius (`4px`), zero drop-shadows on flat elements, intense structural hierarchy using borders rather than shadows. 
+
+## Design Tokens
+
+```css
+:root {
+  --color-primary: #0066FF;
+  --color-bg: #F4F5F7;
+  --color-surface: #FFFFFF;
+  --color-text: #111827;
+  --color-text-muted: #6B7280;
+  --color-terminal: #0A0A0A;
+  --color-terminal-text: #A3A3A3;
+  --color-border: #E5E7EB;
+  
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+}
+```
+
+</details>
+
+---
+
+<details>
+<summary>Screen Specifications</summary>
+
+### Projects Dashboard
+
+**Purpose:** Entry point for selecting workspaces and viewing global activity.
+
+**Layout:** 64px top nav, 1200px max-width centered container, 3-column grid for project cards.
+
+**Key Elements:**
+- **Top Nav:** Logo (`20px`, `700`), User Profile avatar (`32x32px`), `New Project` primary button.
+- **Project Cards:** `350px` wide, white surface, `1px` gray border. Shows Project Name, # of Stories, Last Run Status (green/red dot).
+- **Recent Activity List:** Sidebar or bottom section listing recent global test executions.
+
+**States:**
+- **Empty:** "No projects yet" illustration, dashed border container, centered `Create Project` button.
+- **Loading:** Skeleton pulses for cards, `#E5E7EB` fill.
+
+**Interactions:**
+- **Hover Project Card:** Border darkens to `#9CA3AF`, cursor pointer.
+
+### Project View
+
+**Purpose:** Manage User Stories within a specific project.
+
+**Layout:** Left sidebar (`240px`) for project nav, main content area for list of stories.
+
+**Key Elements:**
+- **Header:** Project Title, `New Story` button (`#0066FF` bg).
+- **Story Data Table:** Columns: ID, Title, Base URL, Test Cases (count), Success Rate.
+- **Coverage Metric:** Top right stat widget showing % of passed tests vs total.
+
+**States:**
+- **Empty Story List:** Empty state card with "Define your first user flow".
+
+### Story Detail / Generator
+
+**Purpose:** Input story criteria and generate AI test cases.
+
+**Layout:** 50/50 vertical split. Top: Story definition. Bottom: Generated Test Cases.
+
+**Key Elements:**
+- **Story Inputs:** Title (`h2`), Description (`textarea`, `120px` height), Base URL (`input`).
+- **Generate Action:** `Generate Test Cases` button (`sparkle` icon, purple accent `#8B5CF6` to indicate AI).
+- **Test Case Cards:** Accordion style. Title: Edge Case description. Inside: Ordered list of fundamental steps (e.g., `1. Open test-case.com`).
+
+**Interactions:**
+- **Click Generate:** AI loading state. Typewriter effect reveals generated test cases.
+- **Click Run Test:** Opens Execution Console for that specific test case.
+
+### Execution Console
+
+**Purpose:** The core live-testing environment mapping human steps to agent execution.
+
+**Layout:** Full-screen edge-to-edge. Top bar (`48px`). Left pane (`30%`, surface white). Right pane (`70%`, terminal black).
+
+**Key Elements:**
+- **Top Bar:** Breadcrumbs (`Story > Test Case`), Global Status (`Running...`, `Passed`, `Failed`), Stop Execution button (`#EF4444`).
+- **Human Steps (Left Pane):** Vertical timeline view.
+  - Active step highlighted (`#F3F4F6` bg, blue left border `3px`).
+  - Completed steps get green checkmark.
+  - Text: "Find sign up button".
+- **CLI Stream (Right Pane):** Dark mode (`#0A0A0A`).
+  - Font: `JetBrains Mono`, `#A3A3A3` base text.
+  - Streams exact commands: `> agent-browser open test-case.com` (white), `[ok] navigating...` (green), `> agent-browser snapshot -i` (blue).
+  - Auto-scrolls to bottom.
+
+**Components:**
+- **Step Item:** `padding: 16px`, `border-bottom: 1px solid #E5E7EB`, Icon + Text layout.
+
+**Interactions:**
+- **WebSocket Message Received:** Appends new line to CLI Stream. If step completes, left pane advances automatically with `0.2s ease` background color transition.
+
+### Run History
+
+**Purpose:** Audit logs for a specific test case.
+
+**Layout:** Modal or dedicated full-page table view.
+
+**Key Elements:**
+- **History Table:** Timestamp, Duration, Status (Pass/Fail pill), Trigger (Manual/Schedule), View Logs button.
+- **Summary Panel:** Expands when row clicked. Shows LLM-generated plain-english summary of execution ("Failed at step 3: 'Sign up' button obscured by cookie banner").
+
+**Components:**
+- **Status Pill:** Pass (`bg-green-100 text-green-700`), Fail (`bg-red-100 text-red-700`). `12px` font, `4px` radius, `px-2 py-1`.
+
+</details>
+
+---
+
+<details>
+<summary>Build Guide</summary>
+
+**Stack:** HTML + Tailwind CSS v3
+
+**Build Order:**
+1. **Execution Console** - Establishes the most complex layout (split panes, dark mode terminal, scrolling).
+2. **Projects Dashboard** - Sets the standard for typography, cards, and page wrappers.
+3. **Story Detail / Generator** - Implements forms, inputs, and AI generation loading states.
+4. **Project View & Run History** - Fleshes out data tables, status pills, and empty states.
+
+**Key Implementation Notes:**
+- Set `box-sizing: border-box` globally.
+- Ensure Terminal pane (`#0A0A0A`) uses `overflow-y: auto` with a customized webkit scrollbar (dark gray track).
+- Use Tailwind arbitrary values for exact hex codes if not mapped directly in `tailwind.config.js` (e.g., `bg-[#0A0A0A]`).
+
+</details>
