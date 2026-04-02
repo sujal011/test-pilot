@@ -14,6 +14,16 @@ from app.utils.ws_manager import ws_manager
 router = APIRouter(tags=["test-runs"])
 
 
+@router.get("/testruns/recent", response_model=list[TestRunRead])
+async def list_recent_test_runs(
+    limit: int = 10,
+    db: AsyncSession = Depends(get_db),
+) -> list[TestRunRead]:
+    service = ExecutionService(db)
+    runs = await service.get_recent_runs(limit)
+    return [TestRunRead.model_validate(r) for r in runs]
+
+
 @router.get("/testruns/{run_id}", response_model=TestRunRead)
 async def get_test_run(
     run_id: uuid.UUID,

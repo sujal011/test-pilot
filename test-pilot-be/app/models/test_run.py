@@ -25,6 +25,17 @@ class TestRun(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+    ended_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    # manual | schedule
+    trigger_type: Mapped[str] = mapped_column(String(20), nullable=False, default="manual")
+
+    @property
+    def duration_seconds(self) -> float | None:
+        if self.ended_at and self.created_at:
+            return (self.ended_at - self.created_at).total_seconds()
+        return None
 
     test_case: Mapped["TestCase"] = relationship("TestCase", back_populates="runs")  # noqa: F821
     replay_commands: Mapped[list["ReplayCommand"]] = relationship(

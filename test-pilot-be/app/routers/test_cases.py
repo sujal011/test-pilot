@@ -155,8 +155,6 @@ async def _execute_fast_in_background(run_id: uuid.UUID, test_case_id: uuid.UUID
     from app.models.test_case import TestCase
     from app.services.execution_service import ExecutionService
     from app.utils.ws_manager import ws_manager
-    from sqlalchemy.orm import selectinload
-
     log = logging.getLogger(__name__)
     log.info("[run=%s] Background execution fast task started.", run_id)
 

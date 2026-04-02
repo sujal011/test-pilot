@@ -1,4 +1,3 @@
-import { C } from "./theme";
 import { BrowserRouter, Link, Navigate, Route, Routes, useParams } from "react-router-dom";
 import { ToastProvider } from "./components/ToastProvider";
 import { ProjectsPage } from "./pages/ProjectsPage";
@@ -12,38 +11,17 @@ function Breadcrumb() {
   if (!projectId) return null;
 
   return (
-    <div style={{ background: C.white, borderBottom: `1px solid ${C.border}` }}>
-      <div
-        style={{
-          maxWidth: 860,
-          margin: "0 auto",
-          padding: "8px 24px",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            fontSize: 12,
-            color: C.textMuted,
-          }}
-        >
+    <div className="bg-white border-b border-border-color">
+      <div className="max-w-[1200px] mx-auto px-10 py-3">
+        <div className="flex items-center gap-2 text-xs text-text-muted">
           <Link
             to="/"
-            style={{
-              color: C.blue,
-              fontSize: 12,
-              padding: 0,
-              fontFamily: "inherit",
-              textDecoration: "none",
-              fontWeight: 600,
-            }}
+            className="text-primary font-bold hover:underline"
           >
             Projects
           </Link>
           <span>/</span>
-          <span style={{ color: C.text, fontWeight: 500 }}>{projectId}</span>
+          <span className="text-text-main font-medium">{projectId}</span>
         </div>
       </div>
     </div>
@@ -51,109 +29,46 @@ function Breadcrumb() {
 }
 
 function AppShell() {
-
   return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-        * { box-sizing: border-box; }
-        body { margin: 0; background: ${C.slate}; font-family: 'DM Sans', sans-serif; color: ${C.text}; }
-        @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: translateY(0) } }
-        @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: 0.3 } }
-        @keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: ${C.border}; border-radius: 6px; }
-      `}</style>
-
+    <div className="bg-background-light min-h-screen font-display">
       <ToastProvider>
-        {/* Header */}
-        <header
-          style={{
-            background: C.navy,
-            borderBottom: `1px solid rgba(255,255,255,0.07)`,
-            position: "sticky",
-            top: 0,
-            zIndex: 100,
-          }}
-        >
-          <div
-            style={{
-              maxWidth: 860,
-              margin: "0 auto",
-              padding: "0 24px",
-              height: 52,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <div
-                style={{
-                  width: 28,
-                  height: 28,
-                  borderRadius: 8,
-                  background: C.blue,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 14,
-                }}
-              >
-                ⬡
-              </div>
-              <span
-                style={{
-                  fontWeight: 700,
-                  fontSize: 15,
-                  color: C.white,
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                Agent Test Platform
-              </span>
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-              <a
-                href="http://localhost:8000/docs"
-                target="_blank"
-                rel="noreferrer"
-                style={{
-                  fontSize: 12,
-                  color: "rgba(255,255,255,0.45)",
-                  textDecoration: "none",
-                  fontWeight: 500,
-                }}
-              >
-                API Docs ↗
-              </a>
+        {/* Top Navigation Bar */}
+        <header className="flex items-center justify-between border-b border-border-color bg-surface px-10 h-16 sticky top-0 z-[100]">
+          <div className="flex items-center gap-4">
+            <Link to="/" className="text-primary flex items-center justify-center">
+              <span className="material-symbols-outlined" style={{ fontSize: "24px" }}>rocket_launch</span>
+            </Link>
+            <Link to="/" className="text-text-main text-xl font-bold tracking-[-0.02em] no-underline">
+              Testpilot
+            </Link>
+          </div>
+          <div className="flex items-center gap-6">
+            <a
+              href="http://localhost:8000/docs"
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs text-text-muted font-medium hover:text-text-main transition-colors"
+            >
+              API Docs ↗
+            </a>
+            <div className="flex items-center gap-4">
               <div
                 title="Backend connected"
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: "50%",
-                  background: C.success,
-                  boxShadow: `0 0 6px ${C.success}`,
-                }}
+                className="w-2 h-2 rounded-full bg-success shadow-[0_0_6px_rgba(16,185,129,0.5)]"
+              />
+              <div 
+                className="w-8 h-8 rounded-full border border-border-color bg-cover bg-center"
+                style={{ backgroundImage: 'url("https://ui-avatars.com/api/?name=User&background=0066FF&color=fff")' }}
               />
             </div>
           </div>
         </header>
 
-        {/* Breadcrumb */}
+        {/* Breadcrumb (only if not on dashboard) */}
         <Breadcrumb />
 
-        {/* Main */}
-        <main
-          style={{
-            maxWidth: 860,
-            margin: "0 auto",
-            padding: "28px 24px 60px",
-          }}
-        >
+        {/* Main Content Area */}
+        <main className="max-w-[1200px] mx-auto px-10 py-8">
           <Routes>
             <Route path="/" element={<ProjectsPage />} />
             <Route path="/projects/:projectId" element={<ProjectPage />} />
@@ -166,7 +81,7 @@ function AppShell() {
           </Routes>
         </main>
       </ToastProvider>
-    </>
+    </div>
   );
 }
 

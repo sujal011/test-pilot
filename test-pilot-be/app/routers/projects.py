@@ -29,6 +29,18 @@ async def list_projects(db: AsyncSession = Depends(get_db)) -> list[ProjectRead]
     return [ProjectRead.model_validate(p) for p in projects]
 
 
+@router.get("/{project_id}", response_model=ProjectRead)
+async def get_project(
+    project_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+) -> ProjectRead:
+    service = ProjectService(db)
+    project = await service.get_project(project_id)
+    if project is None:
+        raise HTTPException(status_code=404, detail="Project not found")
+    return ProjectRead.model_validate(project)
+
+
 @router.post(
     "/{project_id}/stories",
     response_model=UserStoryRead,

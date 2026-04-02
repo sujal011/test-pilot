@@ -202,6 +202,7 @@ class ExecutionService:
 
         run.status = "passed" if overall_success else "failed"
         run.summary = summary
+        run.ended_at = datetime.utcnow()
         
         if overall_success:
             await self.db.flush()
@@ -297,6 +298,7 @@ class ExecutionService:
 
         run.status = "passed" if overall_success else "failed"
         run.summary = "Fast replay finished."
+        run.ended_at = datetime.utcnow()
         await self.db.flush()
         await self.db.refresh(run)
 
@@ -309,6 +311,14 @@ class ExecutionService:
             select(TestRun)
             .where(TestRun.test_case_id == test_case_id)
             .order_by(TestRun.created_at.desc())
+        )
+        return list(result.scalars().all())
+
+    async def get_recent_runs(self, limit: int = 10) -> list[TestRun]:
+        result = await self.db.execute(
+            select(TestRun)
+            .order_by(TestRun.created_at.desc())
+            .limit(limit)
         )
         return list(result.scalars().all())
 

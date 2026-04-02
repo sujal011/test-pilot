@@ -1,9 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../lib/api";
-import { C } from "../theme";
 import type { Project, Story } from "../types";
-import { Btn, Card, Empty, Input, Modal, SectionTitle, Textarea } from "../components/ui/Primitives";
 import { useToast } from "../components/ToastProvider";
 
 export function ProjectPage() {
@@ -17,220 +15,237 @@ export function ProjectPage() {
 
   const [showAddStory, setShowAddStory] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [form, setForm] = useState<{ title: string; description: string; base_url: string }>({
-    title: "",
-    description: "",
-    base_url: "",
-  });
-
-  const pid = useMemo(() => projectId ?? "", [projectId]);
+  const [form, setForm] = useState({ title: "", description: "", base_url: "" });
 
   useEffect(() => {
-    let cancelled = false;
-    if (!pid) return;
+    if (!projectId) return;
 
-    const load = async () => {
+    const loadData = async () => {
       try {
         setLoading(true);
-
-        // Minimal API assumptions: fetch all projects then pick one
-        const projects = await api.get<Project[]>("/projects");
-        const p = projects.find((x) => x.id === pid) ?? null;
-        if (!cancelled) setProject(p);
-
-        const s = await api.get<Story[]>(`/projects/${pid}/stories`);
-        if (!cancelled) setStories(s);
+        const [proj, sts] = await Promise.all([
+          api.get<Project>(`/projects/${projectId}`), 
+          api.get<Story[]>(`/projects/${projectId}/stories`)
+        ]);
+        
+        setProject(proj);
+        setStories(sts);
       } catch (err) {
         console.error(err);
-        if (!cancelled) {
-          setProject(null);
-          setStories([]);
-          showError("Failed to load project.");
-        }
+        showError("Failed to load project data.");
       } finally {
-        if (!cancelled) setLoading(false);
+        setLoading(false);
       }
     };
-
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, [pid, showError]);
+    loadData();
+  }, [projectId, showError]);
 
   const addStory = async () => {
-    if (!pid || !form.title.trim()) return;
+    if (!projectId || !form.title.trim()) return;
     try {
       setSaving(true);
-      const data = await api.post<Story>(`/projects/${pid}/stories`, form);
+      const data = await api.post<Story>(`/projects/${projectId}/stories`, form);
       setStories((prev) => [...prev, data]);
       setForm({ title: "", description: "", base_url: "" });
       setShowAddStory(false);
       showSuccess("User story created.");
     } catch (err) {
       showError("Failed to create user story.");
-      console.error(err);
     } finally {
       setSaving(false);
     }
   };
 
+  if (loading) {
+    return <div className="animate-pulse flex gap-8">
+      <div className="w-60 h-64 bg-gray-200 rounded"></div>
+      <div className="flex-1 h-96 bg-gray-200 rounded"></div>
+    </div>;
+  }
+
   return (
-    <>
-      <div
-        style={{
-          marginBottom: 20,
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-        }}
-      >
-        <button
-          type="button"
-          onClick={() => navigate("/")}
-          style={{
-            background: C.blueFaint,
-            border: "none",
-            cursor: "pointer",
-            color: C.blue,
-            borderRadius: 8,
-            padding: "6px 12px",
-            fontSize: 12,
-            fontWeight: 600,
-          }}
-        >
-          ← Projects
-        </button>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 11, color: C.textMuted, marginBottom: 2 }}>Project</div>
-          <h2
-            style={{
-              margin: 0,
-              fontSize: 17,
-              fontWeight: 700,
-              color: C.navy,
-            }}
-          >
-            {project?.name ?? (loading ? "Loading…" : "Unknown Project")}
-          </h2>
+    <div className="flex flex-col lg:flex-row gap-8">
+      {/* Sidebar */}
+      <aside className="w-full lg:w-60 flex flex-col gap-6">
+        <div className="bg-surface border border-border-color rounded p-6">
+          <div className="text-xs text-text-muted font-bold uppercase tracking-wider mb-1">Project</div>
+          <h2 className="text-text-main text-xl font-bold mb-4">{project?.name}</h2>
+          
+          <div className="space-y-4">
+            <div>
+              <div className="text-xs text-text-muted mb-1">Success Rate</div>
+              <div className="flex items-center gap-2">
+                <div className="text-2xl font-bold text-text-main">
+                  {project?.success_rate !== undefined ? `${Math.round(project.success_rate)}%` : "--"}
+                </div>
+                <div className="h-1.5 flex-1 bg-gray-100 rounded-full overflow-hidden">
+                  <div 
+                    className="h-full bg-success transition-all duration-1000" 
+                    style={{ width: `${project?.success_rate || 0}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+            
+            <div className="pt-4 border-t border-border-color grid grid-cols-2 gap-4">
+              <div>
+                <div className="text-xs text-text-muted mb-1">Stories</div>
+                <div className="text-lg font-bold text-text-main">{stories.length}</div>
+              </div>
+              <div>
+                <div className="text-xs text-text-muted mb-1">Status</div>
+                <div className="flex items-center gap-1.5 text-success text-sm font-bold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-success" />
+                  Active
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <Btn onClick={() => setShowAddStory(true)} disabled={!pid}>
-          + User Story
-        </Btn>
+
+        <button 
+          onClick={() => navigate("/")}
+          className="flex items-center gap-2 text-sm text-text-muted font-medium hover:text-primary transition-colors px-1"
+        >
+          <span className="material-symbols-outlined text-sm">arrow_back</span>
+          Back to Projects
+        </button>
+      </aside>
+
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col gap-6">
+        <div className="flex items-center justify-between">
+          <h3 className="text-text-main text-xl font-bold tracking-tight">User Stories</h3>
+          <button 
+            onClick={() => setShowAddStory(true)}
+            className="px-4 py-2 bg-primary text-white text-sm font-bold rounded hover:bg-primary/90 transition-colors"
+          >
+            New Story
+          </button>
+        </div>
+
+        <div className="bg-surface border border-border-color rounded overflow-hidden">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-background-light border-b border-border-color text-text-muted">
+              <tr>
+                <th className="px-6 py-3 font-medium">Title</th>
+                <th className="px-6 py-3 font-medium">Base URL</th>
+                <th className="px-6 py-3 font-medium">Test Cases</th>
+                <th className="px-6 py-3 font-medium">Success Rate</th>
+                <th className="px-6 py-3 font-medium text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border-color">
+              {stories.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="px-6 py-12 text-center text-text-muted">
+                    <p className="font-medium mb-1">No user stories defined</p>
+                    <p className="text-xs">Define your first user flow to start testing.</p>
+                  </td>
+                </tr>
+              ) : (
+                stories.map((story) => (
+                  <tr 
+                    key={story.id} 
+                    className="hover:bg-background-light/30 transition-colors group cursor-pointer"
+                    onClick={() => navigate(`/projects/${projectId}/stories/${story.id}`)}
+                  >
+                    <td className="px-6 py-4">
+                      <div className="text-text-main font-bold mb-0.5 group-hover:text-primary transition-colors">{story.title}</div>
+                      <div className="text-text-muted text-xs truncate max-w-[200px]">{story.description}</div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className="text-primary font-medium underline decoration-primary/20 underline-offset-2">
+                        {story.base_url?.replace("https://", "").replace("http://", "")}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-text-muted font-medium">
+                      {story.test_cases_count || 0} Cases
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-2">
+                        <span className="text-text-main font-bold">
+                          {story.success_rate !== undefined ? `${Math.round(story.success_rate * 100) / 100}%` : "--"}
+                        </span>
+                        <div className="w-12 h-1 bg-gray-100 rounded-full overflow-hidden">
+                          <div 
+                            className="h-full bg-success" 
+                            style={{ width: `${story.success_rate || 0}%` }}
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-right">
+                      <span className="material-symbols-outlined text-gray-300 group-hover:text-primary transition-colors">chevron_right</span>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      {project?.description && (
-        <Card style={{ marginBottom: 16, background: C.blueFaint }}>
-          <p style={{ margin: 0, fontSize: 13, color: C.textMid }}>{project.description}</p>
-        </Card>
-      )}
-
-      <SectionTitle>{`User Stories (${stories.length})`}</SectionTitle>
-
-      {loading ? (
-        <Empty icon="⟳" message="Loading…" />
-      ) : stories.length === 0 ? (
-        <Empty icon="📖" message="No user stories yet. Add one to get started." />
-      ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {stories.map((s) => (
-            <Card
-              key={s.id}
-              style={{ cursor: "pointer" }}
-              onClick={() => navigate(`/projects/${pid}/stories/${s.id}`)}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "flex-start",
-                  justifyContent: "space-between",
-                  gap: 12,
-                }}
-              >
-                <div style={{ flex: 1 }}>
-                  <div
-                    style={{
-                      fontWeight: 600,
-                      fontSize: 13.5,
-                      color: C.navy,
-                      marginBottom: 3,
-                    }}
-                  >
-                    {s.title}
-                  </div>
-                  {s.description && (
-                    <div
-                      style={{
-                        fontSize: 12,
-                        color: C.textMuted,
-                        marginBottom: 4,
-                        lineHeight: 1.5,
-                      }}
-                    >
-                      {s.description}
-                    </div>
-                  )}
-                  {s.base_url && (
-                    <span
-                      style={{
-                        fontSize: 11,
-                        color: C.blue,
-                        background: C.blueFaint,
-                        borderRadius: 5,
-                        padding: "2px 8px",
-                        display: "inline-block",
-                      }}
-                    >
-                      ↗ {s.base_url}
-                    </span>
-                  )}
-                </div>
-                <span style={{ color: C.blue, fontSize: 12, flexShrink: 0 }}>→</span>
+      {/* New Story Modal */}
+      {showAddStory && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[200] p-4">
+          <div className="bg-surface w-full max-w-lg rounded-lg shadow-xl overflow-hidden animate-in fade-in zoom-in duration-200">
+            <div className="px-6 py-4 border-b border-border-color flex items-center justify-between">
+              <h4 className="text-text-main font-bold">Define New User Story</h4>
+              <button onClick={() => setShowAddStory(false)} className="text-text-muted hover:text-text-main">
+                <span className="material-symbols-outlined">close</span>
+              </button>
+            </div>
+            <div className="p-6 flex flex-col gap-4">
+              <div>
+                <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1.5">Story Title</label>
+                <input 
+                  type="text"
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                  className="w-full h-10 px-3 bg-background-light border border-border-color rounded focus:border-primary outline-none text-sm transition-colors"
+                  placeholder="As a user, I want to..."
+                />
               </div>
-            </Card>
-          ))}
+              <div>
+                <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1.5">Description</label>
+                <textarea 
+                  value={form.description}
+                  onChange={(e) => setForm({ ...form, description: e.target.value })}
+                  className="w-full px-3 py-2 bg-background-light border border-border-color rounded focus:border-primary outline-none text-sm min-h-[100px] resize-none transition-colors"
+                  placeholder="Additional context or requirements..."
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1.5">Base URL</label>
+                <input 
+                  type="url"
+                  value={form.base_url}
+                  onChange={(e) => setForm({ ...form, base_url: e.target.value })}
+                  className="w-full h-10 px-3 bg-background-light border border-border-color rounded focus:border-primary outline-none text-sm transition-colors"
+                  placeholder="https://example.com"
+                />
+              </div>
+            </div>
+            <div className="px-6 py-4 bg-background-light border-t border-border-color flex justify-end gap-3">
+              <button 
+                onClick={() => setShowAddStory(false)}
+                className="px-4 py-2 text-sm font-bold text-text-muted hover:text-text-main"
+              >
+                Cancel
+              </button>
+              <button 
+                onClick={addStory}
+                disabled={saving || !form.title.trim()}
+                className="px-6 py-2 bg-primary text-white text-sm font-bold rounded hover:bg-primary/90 disabled:opacity-50"
+              >
+                {saving ? "Creating..." : "Create Story"}
+              </button>
+            </div>
+          </div>
         </div>
       )}
-
-      {showAddStory && (
-        <Modal title="New User Story" onClose={() => setShowAddStory(false)}>
-          <Input
-            label="Title"
-            value={form.title}
-            onChange={(v) => setForm((f) => ({ ...f, title: v }))}
-            placeholder="As a user, I want to…"
-            required
-          />
-          <Textarea
-            label="Description"
-            value={form.description}
-            onChange={(v) => setForm((f) => ({ ...f, description: v }))}
-            placeholder="Describe the feature or behaviour…"
-          />
-          <Input
-            label="Base URL"
-            value={form.base_url}
-            onChange={(v) => setForm((f) => ({ ...f, base_url: v }))}
-            placeholder="https://myapp.com"
-          />
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "flex-end",
-              gap: 10,
-              marginTop: 4,
-            }}
-          >
-            <Btn variant="ghost" onClick={() => setShowAddStory(false)}>
-              Cancel
-            </Btn>
-            <Btn onClick={addStory} disabled={saving || !form.title.trim()}>
-              {saving ? "Saving…" : "Create Story"}
-            </Btn>
-          </div>
-        </Modal>
-      )}
-    </>
+    </div>
   );
 }
 

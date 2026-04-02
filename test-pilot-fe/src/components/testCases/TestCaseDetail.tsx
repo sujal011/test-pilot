@@ -1,7 +1,5 @@
 import { useState } from "react";
-import { C } from "../../theme";
 import type { TestCase } from "../../types";
-import { Btn, Card, SectionTitle } from "../ui/Primitives";
 import { StepEditor } from "./StepEditor";
 import { TestRunPanel } from "../testRuns/TestRunPanel";
 import { TestRunHistoryPanel } from "../testRuns/TestRunHistoryPanel";
@@ -28,136 +26,77 @@ export function TestCaseDetail({ tc: initialTc, onBack }: TestCaseDetailProps) {
   };
 
   return (
-    <>
-      <div
-        style={{
-          marginBottom: 20,
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-        }}
-      >
-        <button
-          type="button"
-          onClick={onBack}
-          style={{
-            background: C.blueFaint,
-            border: "none",
-            cursor: "pointer",
-            color: C.blue,
-            borderRadius: 8,
-            padding: "6px 12px",
-            fontSize: 12,
-            fontWeight: 600,
-          }}
-        >
-          ← Back
-        </button>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 11, color: C.textMuted, marginBottom: 2 }}>Test Case</div>
-          <h2
-            style={{
-              margin: 0,
-              fontSize: 17,
-              fontWeight: 700,
-              color: C.navy,
-            }}
-          >
-            {tc.title}
-          </h2>
+    <div className="flex flex-col gap-8 pb-20">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center gap-2 text-xs text-text-muted font-bold uppercase tracking-wider">
+            <button onClick={onBack} className="hover:text-primary transition-colors">Test Case</button>
+          </div>
+          <h1 className="text-text-main text-2xl font-bold tracking-tight">{tc.title}</h1>
         </div>
-        <div style={{ display: "flex", gap: 8 }}>
-          <Btn onClick={() => setShowHistoryPanel(true)} variant="ghost">
-            ⏱ History
-          </Btn>
-          <Btn onClick={() => setShowRunPanel(true)}>▶ Run</Btn>
+        <div className="flex items-center gap-3">
+          <button 
+            onClick={() => setShowHistoryPanel(true)}
+            className="h-10 px-4 border border-border-color text-text-muted text-sm font-bold rounded hover:bg-white hover:text-text-main transition-colors flex items-center gap-2"
+          >
+            <span className="material-symbols-outlined text-sm">history</span>
+            History
+          </button>
+          <button 
+            onClick={() => setShowRunPanel(true)}
+            className="h-10 px-4 bg-primary text-white text-sm font-bold rounded hover:bg-primary/90 transition-colors flex items-center gap-2"
+          >
+            <span className="material-symbols-outlined text-sm">play_arrow</span>
+            Execute
+          </button>
         </div>
       </div>
 
-      {tc.description && (
-        <Card style={{ marginBottom: 16, background: C.blueFaint }}>
-          <p
-            style={{
-              margin: 0,
-              fontSize: 13,
-              color: C.textMid,
-              lineHeight: 1.6,
-            }}
-          >
-            {tc.description}
-          </p>
-        </Card>
-      )}
+      <div className="bg-surface border border-border-color rounded p-6">
+        <div className="flex flex-col gap-3">
+          <div className="text-xs text-text-muted font-bold uppercase tracking-wider">Context</div>
+          <p className="text-text-main text-sm leading-relaxed">{tc.description || "No description provided."}</p>
+        </div>
+      </div>
 
-      <SectionTitle>{`Steps (${tc.steps.length})`}</SectionTitle>
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        {tc.steps.map((step, i) => (
-          <Card key={step.id} style={{ padding: "12px 16px" }}>
-            <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-              <div
-                style={{
-                  minWidth: 26,
-                  height: 26,
-                  borderRadius: "50%",
-                  background: C.bluePale,
-                  color: C.blue,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 11,
-                  fontWeight: 700,
-                  marginTop: 1,
-                }}
+      <div className="flex flex-col gap-4">
+         <div className="flex items-center justify-between border-b border-border-color pb-3">
+            <h2 className="text-text-main text-lg font-bold">Steps ({tc.steps.length})</h2>
+            <button className="text-primary text-xs font-bold hover:underline">+ Add Step</button>
+         </div>
+         
+         <div className="flex flex-col gap-3">
+            {tc.steps.map((step, i) => (
+              <div 
+                key={step.id} 
+                className="bg-surface border border-border-color rounded p-4 flex gap-4 group hover:border-gray-300 transition-colors"
+                onDoubleClick={() => setEditingStepId(step.id)}
               >
-                {i + 1}
-              </div>
-              {editingStepId === step.id ? (
-                <StepEditor
-                  step={step}
-                  onSave={(text) => saveStep(step.id, text)}
-                  onCancel={() => setEditingStepId(null)}
-                />
-              ) : (
-                <div
-                  style={{
-                    flex: 1,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 10,
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: 13,
-                      color: C.text,
-                      lineHeight: 1.5,
-                    }}
-                  >
-                    {step.natural_language_step}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setEditingStepId(step.id)}
-                    title="Edit step"
-                    style={{
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                      color: C.textMuted,
-                      fontSize: 13,
-                      padding: "2px 6px",
-                      borderRadius: 5,
-                      flexShrink: 0,
-                    }}
-                  >
-                    ✎
-                  </button>
+                <div className="w-6 h-6 rounded-full bg-background-light flex items-center justify-center text-[10px] font-bold text-text-muted shrink-0 mt-0.5">
+                  {i + 1}
                 </div>
-              )}
-            </div>
-          </Card>
-        ))}
+                <div className="flex-1">
+                  {editingStepId === step.id ? (
+                    <StepEditor
+                      step={step}
+                      onSave={(text) => saveStep(step.id, text)}
+                      onCancel={() => setEditingStepId(null)}
+                    />
+                  ) : (
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="text-sm text-text-main leading-relaxed">{step.natural_language_step}</span>
+                      <button 
+                        onClick={() => setEditingStepId(step.id)}
+                        className="opacity-0 group-hover:opacity-100 material-symbols-outlined text-gray-400 hover:text-primary transition-all text-lg"
+                      >
+                        edit
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+         </div>
       </div>
 
       {showRunPanel && (
@@ -175,7 +114,7 @@ export function TestCaseDetail({ tc: initialTc, onBack }: TestCaseDetailProps) {
           onClose={() => setShowHistoryPanel(false)}
         />
       )}
-    </>
+    </div>
   );
 }
 

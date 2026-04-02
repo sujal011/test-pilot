@@ -20,6 +20,9 @@ class ProjectRead(BaseModel):
     name: str
     description: str | None
     created_at: datetime
+    stories_count: int | None = None
+    last_run_status: str | None = None
+    success_rate: float | None = None
 
 
 # ── UserStory ─────────────────────────────────────────────────────────────────
@@ -38,6 +41,8 @@ class UserStoryRead(BaseModel):
     title: str
     description: str | None
     base_url: str | None
+    test_cases_count: int | None = None
+    success_rate: float | None = None
 
 
 # ── TestStep ──────────────────────────────────────────────────────────────────
@@ -79,6 +84,9 @@ class TestRunRead(BaseModel):
     status: str
     summary: str | None
     created_at: datetime
+    ended_at: datetime | None = None
+    trigger_type: str | None = None
+    duration_seconds: float | None = None
 
 
 # ── ReplayCommand ─────────────────────────────────────────────────────────────

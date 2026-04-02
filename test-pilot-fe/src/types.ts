@@ -5,13 +5,19 @@ export interface Project {
   name: string;
   description?: string | null;
   created_at: string;
+  stories_count?: number;
+  last_run_status?: string;
+  success_rate?: number;
 }
 
 export interface Story {
   id: string;
+  project_id: string;
   title: string;
   description?: string | null;
   base_url?: string | null;
+  test_cases_count?: number;
+  success_rate?: number;
 }
 
 export interface TestStep {
@@ -29,9 +35,13 @@ export interface TestCase {
 export interface TestRun {
   id: string;
   test_case_id?: string;
+  test_case?: TestCase; // Added for activity feed
   status: RunStatus;
   summary?: string | null;
-  created_at?: string;
+  created_at: string;
+  ended_at?: string;
+  duration_seconds?: number;
+  trigger_type?: string;
 }
 
 export type LogMessage =
