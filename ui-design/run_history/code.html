@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Testpilot - Run History</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d69f2",
+                        "background-light": "#F4F5F7",
+                        "background-dark": "#101722",
+                        "surface": "#FFFFFF",
+                        "text-main": "#111827",
+                        "text-muted": "#6B7280",
+                        "border-color": "#E5E7EB",
+                        "success": "#10B981",
+                        "error": "#EF4444",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "sm": "0.125rem",
+                        "lg": "0.375rem",
+                        "xl": "0.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Top Navigation (Shared Component Included based on Relevance Test - browsing a destination) -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-color bg-surface dark:bg-slate-900 px-10 py-3">
+<div class="flex items-center gap-4 text-text-main dark:text-slate-100">
+<div class="size-4 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-text-main dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em]">Testpilot</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="flex items-center gap-9">
+<a class="text-text-main dark:text-slate-100 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Projects</a>
+<a class="text-text-main dark:text-slate-100 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Workspaces</a>
+<a class="text-text-main dark:text-slate-100 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Settings</a>
+</nav>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-border-color" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDd0DHbDATExp8OV_DjcVcdpl7tjxJ3HBubG32cuboLuqE2HK7xMyU-TY5FZETcoJ9FG3PKx2HTV8o6byVGH9f2dZAtcc3JQ0w8MEHxoT0BmZ3S70yG1iY8NjH1sonEEpVffG-6ffo7nPGk3QalvYclQvGfmxH-YcxKT69ZfzvLh57pDF44_A1WgCX0BBzmkz2Oz8VEib_Vw6_8JgeKzyxIOuHUJ2_NQU9O5qdzple6QY13GPnBGBuFoZQF5DRpP1GuDVRGAEhzMR7r");'></div>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-8 py-8 flex flex-col gap-6">
+<!-- Breadcrumbs & Header -->
+<div class="flex flex-col gap-4">
+<nav class="flex flex-wrap items-center gap-2 text-sm font-medium">
+<a class="text-text-muted hover:text-primary transition-colors" href="#">Project</a>
+<span class="text-text-muted material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="text-text-muted hover:text-primary transition-colors" href="#">Story</a>
+<span class="text-text-muted material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="text-text-muted hover:text-primary transition-colors" href="#">Test Case</a>
+<span class="text-text-muted material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-text-main dark:text-slate-100">History</span>
+</nav>
+<div class="flex justify-between items-end">
+<div class="flex flex-col gap-1">
+<h1 class="text-text-main dark:text-slate-100 text-[32px] font-bold leading-tight tracking-[-0.02em]">Run History</h1>
+<p class="text-text-muted text-sm font-medium">Edge Case: Invalid Email Format</p>
+</div>
+<button class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded font-medium text-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                    Run Test Again
+                </button>
+</div>
+</div>
+<!-- History Table Section -->
+<div class="bg-surface dark:bg-slate-900 border border-border-color rounded shadow-sm overflow-hidden flex flex-col">
+<!-- Table Header -->
+<div class="grid grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-4 p-4 border-b border-border-color bg-gray-50 dark:bg-slate-800 text-xs font-bold text-text-muted uppercase tracking-[0.05em]">
+<div>Date &amp; Time</div>
+<div>Duration</div>
+<div>Status</div>
+<div>Trigger</div>
+<div class="text-right">Action</div>
+</div>
+<!-- Table Body -->
+<div class="flex flex-col divide-y divide-border-color">
+<!-- Row 1: Failed (Expanded) -->
+<div class="flex flex-col group">
+<div class="grid grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-4 p-4 items-center hover:bg-gray-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors border-l-2 border-l-primary bg-blue-50/30 dark:bg-primary/5">
+<div class="text-sm font-medium text-text-main dark:text-slate-200">Oct 24, 2023 14:32:15</div>
+<div class="text-sm text-text-muted font-mono">45.2s</div>
+<div>
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-red-100 text-red-700 text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+                                Failed
+                            </span>
+</div>
+<div class="text-sm text-text-muted">Manual</div>
+<div class="flex justify-end gap-2">
+<button class="text-primary hover:text-primary/80 text-sm font-medium flex items-center gap-1 transition-colors">
+                                View Logs
+                                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Expanded Summary Panel -->
+<div class="p-4 pl-8 border-t border-dashed border-border-color bg-blue-50/20 dark:bg-primary/10">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<div class="flex flex-col gap-2">
+<p class="text-xs font-bold text-text-muted uppercase tracking-[0.05em]">LLM Execution Summary</p>
+<p class="text-sm text-text-main dark:text-slate-200 leading-relaxed max-w-[800px]">
+                                    Failed at step 3. The 'Sign up' button was obscured by a newly implemented cookie consent banner at the bottom of the viewport, preventing the required click action from registering.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 2: Passed -->
+<div class="flex flex-col group">
+<div class="grid grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-4 p-4 items-center hover:bg-gray-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors border-l-2 border-l-transparent">
+<div class="text-sm font-medium text-text-main dark:text-slate-200">Oct 24, 2023 10:15:02</div>
+<div class="text-sm text-text-muted font-mono">38.1s</div>
+<div>
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-green-100 text-green-700 text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                Passed
+                            </span>
+</div>
+<div class="text-sm text-text-muted">Scheduled (CI)</div>
+<div class="flex justify-end gap-2">
+<button class="text-text-muted hover:text-primary text-sm font-medium flex items-center gap-1 transition-colors">
+                                View Logs
+                                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Row 3: Passed -->
+<div class="flex flex-col group">
+<div class="grid grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-4 p-4 items-center hover:bg-gray-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors border-l-2 border-l-transparent">
+<div class="text-sm font-medium text-text-main dark:text-slate-200">Oct 23, 2023 16:45:33</div>
+<div class="text-sm text-text-muted font-mono">39.0s</div>
+<div>
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-green-100 text-green-700 text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                Passed
+                            </span>
+</div>
+<div class="text-sm text-text-muted">Manual</div>
+<div class="flex justify-end gap-2">
+<button class="text-text-muted hover:text-primary text-sm font-medium flex items-center gap-1 transition-colors">
+                                View Logs
+                                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Row 4: Failed -->
+<div class="flex flex-col group">
+<div class="grid grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-4 p-4 items-center hover:bg-gray-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors border-l-2 border-l-transparent">
+<div class="text-sm font-medium text-text-main dark:text-slate-200">Oct 22, 2023 09:12:10</div>
+<div class="text-sm text-text-muted font-mono">12.5s</div>
+<div>
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-red-100 text-red-700 text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+                                Failed
+                            </span>
+</div>
+<div class="text-sm text-text-muted">Scheduled (CI)</div>
+<div class="flex justify-end gap-2">
+<button class="text-text-muted hover:text-primary text-sm font-medium flex items-center gap-1 transition-colors">
+                                View Logs
+                                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination / Footer -->
+<div class="p-4 border-t border-border-color bg-gray-50 dark:bg-slate-800 flex justify-between items-center">
+<span class="text-xs text-text-muted font-medium">Showing 1-4 of 24 runs</span>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-sm font-medium border border-border-color rounded text-text-muted hover:text-text-main hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1.5 text-sm font-medium border border-border-color rounded text-text-main bg-white hover:bg-gray-50 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors">Next</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Signup - Testpilot</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed": "#1E3A8A",
+              "on-tertiary-fixed-variant": "#059669",
+              "primary-container": "#0d69f2",
+              "background": "#F4F5F7",
+              "surface-container-highest": "#9CA3AF",
+              "secondary-container": "#F4F5F7",
+              "on-tertiary-fixed": "#064E3B",
+              "surface-bright": "#FFFFFF",
+              "surface-container-high": "#D1D5DB",
+              "on-tertiary": "#FFFFFF",
+              "tertiary-container": "#D1FAE5",
+              "on-tertiary-container": "#064E3B",
+              "on-primary": "#FFFFFF",
+              "tertiary-fixed-dim": "#A7F3D0",
+              "surface-container-lowest": "#FFFFFF",
+              "tertiary-fixed": "#D1FAE5",
+              "primary-fixed": "#DBEAFE",
+              "surface-variant": "#F4F5F7",
+              "surface-dim": "#F4F5F7",
+              "tertiary": "#10B981",
+              "surface": "#FFFFFF",
+              "inverse-primary": "#FFFFFF",
+              "on-primary-fixed-variant": "#1D4ED8",
+              "on-secondary-fixed-variant": "#374151",
+              "on-primary-container": "#FFFFFF",
+              "secondary-fixed": "#F3F4F6",
+              "outline": "#E5E7EB",
+              "on-secondary": "#FFFFFF",
+              "on-error": "#FFFFFF",
+              "secondary-fixed-dim": "#E5E7EB",
+              "inverse-on-surface": "#F4F5F7",
+              "on-background": "#111827",
+              "on-secondary-container": "#111827",
+              "surface-container": "#E5E7EB",
+              "on-error-container": "#7F1D1D",
+              "outline-variant": "#9CA3AF",
+              "on-surface": "#111827",
+              "primary-fixed-dim": "#BFDBFE",
+              "secondary": "#6B7280",
+              "surface-tint": "#0d69f2",
+              "error": "#EF4444",
+              "primary": "#0d69f2",
+              "on-surface-variant": "#6B7280",
+              "inverse-surface": "#111827",
+              "surface-container-low": "#F4F5F7",
+              "on-secondary-fixed": "#1F2937",
+              "error-container": "#FEE2E2"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Navigation Shell Suppressed for Transactional Flow per Blueprint Precision & JSON Rules -->
+<main class="flex-grow flex items-center justify-center px-4 py-12">
+<div class="w-full max-w-[440px] bg-surface border border-outline rounded-sm flex flex-col">
+<!-- Card Header: Logo & Branding -->
+<div class="pt-10 pb-8 px-10 text-center">
+<div class="inline-flex items-center justify-center mb-6">
+<span class="text-primary mr-2" data-icon="terminal">
+<span class="material-symbols-outlined text-3xl">terminal</span>
+</span>
+<span class="text-2xl font-extrabold tracking-tighter text-on-surface">Testpilot</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-on-surface mb-2">Create your engineer account</h1>
+<p class="text-sm text-on-surface-variant font-medium">Build, test, and deploy with precision.</p>
+</div>
+<!-- Signup Form -->
+<form class="px-10 pb-10 space-y-5">
+<!-- Full Name Field -->
+<div class="space-y-1.5">
+<label class="block text-[12px] font-bold uppercase tracking-widest text-on-surface-variant" for="full_name">Full Name</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline px-4 py-3 text-sm rounded-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-surface-container-highest" id="full_name" name="full_name" placeholder="John Doe" type="text"/>
+</div>
+</div>
+<!-- Work Email Field -->
+<div class="space-y-1.5">
+<label class="block text-[12px] font-bold uppercase tracking-widest text-on-surface-variant" for="work_email">Work Email</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline px-4 py-3 text-sm rounded-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-surface-container-highest" id="work_email" name="work_email" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-1.5">
+<label class="block text-[12px] font-bold uppercase tracking-widest text-on-surface-variant" for="password">Password</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline px-4 py-3 text-sm rounded-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-surface-container-highest" id="password" name="password" placeholder="••••••••" type="password"/>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-tight">Must be at least 12 characters with 1 special symbol.</p>
+</div>
+<!-- Primary Action -->
+<div class="pt-2">
+<button class="w-full bg-primary text-on-primary py-3.5 text-sm font-bold rounded-sm hover:bg-on-primary-fixed-variant transition-colors duration-200 uppercase tracking-wider" type="submit">
+                        Create Account
+                    </button>
+</div>
+<!-- Divider -->
+<div class="relative flex py-2 items-center">
+<div class="flex-grow border-t border-outline"></div>
+<span class="flex-shrink mx-4 text-[10px] font-bold text-surface-container-highest uppercase tracking-tighter">Enterprise SSO</span>
+<div class="flex-grow border-t border-outline"></div>
+</div>
+<!-- Secondary Login Options -->
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center border border-outline py-2.5 rounded-sm hover:bg-surface-container-low transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-lg mr-2">key</span>
+<span class="text-xs font-bold text-on-surface">SAML</span>
+</button>
+<button class="flex items-center justify-center border border-outline py-2.5 rounded-sm hover:bg-surface-container-low transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-lg mr-2">developer_board</span>
+<span class="text-xs font-bold text-on-surface">GitHub</span>
+</button>
+</div>
+</form>
+<!-- Footer Link -->
+<div class="bg-surface-container-low py-6 px-10 border-t border-outline text-center">
+<p class="text-sm text-on-surface-variant">
+                    Already have an account? 
+                    <a class="text-primary font-bold hover:underline ml-1" href="#">Sign in</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Footer Component from JSON -->
+<footer class="w-full border-t border-slate-200 bg-slate-50">
+<div class="flex flex-col md:flex-row justify-between items-center px-6 py-8 w-full max-w-7xl mx-auto">
+<div class="mb-4 md:mb-0">
+<span class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest font-bold text-slate-500">
+                    © 2024 Testpilot Systems. All rights reserved.
+                </span>
+</div>
+<div class="flex gap-8">
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest font-bold text-slate-500 hover:text-blue-600 transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest font-bold text-slate-500 hover:text-blue-600 transition-colors duration-200" href="#">Terms of Service</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest font-bold text-slate-500 hover:text-blue-600 transition-colors duration-200" href="#">Security</a>
+</div>
+</div>
+</footer>
+</body></html>
