@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../../lib/api";
 import type { Project, TestRun } from "../../types";
+import { CreateProjectModal } from "./CreateProjectModal";
 
 interface ProjectsListProps {
   onSelect: (project: Project) => void;
@@ -10,6 +11,7 @@ export function ProjectsList({ onSelect }: ProjectsListProps) {
   const [projects, setProjects] = useState<Project[]>([]);
   const [recentRuns, setRecentRuns] = useState<TestRun[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -45,12 +47,16 @@ export function ProjectsList({ onSelect }: ProjectsListProps) {
   }
 
   return (
-    <div className="flex flex-col gap-12">
+    <>
+      <div className="flex flex-col gap-12">
       {/* Projects Section */}
       <section className="flex flex-col gap-6">
         <div className="flex items-center justify-between">
           <h1 className="text-text-main text-2xl font-bold tracking-tight">Projects</h1>
-          <button className="h-10 px-4 bg-primary text-white text-sm font-bold rounded hover:bg-primary/90 transition-colors">
+          <button 
+            onClick={() => setIsModalOpen(true)}
+            className="h-10 px-4 bg-primary text-white text-sm font-bold rounded hover:bg-primary/90 transition-colors"
+          >
             New Project
           </button>
         </div>
@@ -59,7 +65,12 @@ export function ProjectsList({ onSelect }: ProjectsListProps) {
           <div className="border-2 border-dashed border-border-color rounded-lg py-12 flex flex-col items-center justify-center text-text-muted">
             <span className="material-symbols-outlined text-4xl mb-2">folder_open</span>
             <p className="font-medium">No projects yet</p>
-            <button className="mt-4 text-primary font-bold hover:underline">Create your first project</button>
+            <button 
+              onClick={() => setIsModalOpen(true)}
+              className="mt-4 text-primary font-bold hover:underline"
+            >
+              Create your first project
+            </button>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -173,6 +184,16 @@ export function ProjectsList({ onSelect }: ProjectsListProps) {
         </div>
       </section>
     </div>
+
+      {isModalOpen && (
+        <CreateProjectModal
+          onClose={() => setIsModalOpen(false)}
+          onCreated={(newProject) => {
+            setProjects([newProject, ...projects]);
+          }}
+        />
+      )}
+    </>
   );
 }
 

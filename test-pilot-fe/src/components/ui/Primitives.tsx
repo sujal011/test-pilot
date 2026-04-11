@@ -55,6 +55,7 @@ export interface BtnProps {
   small?: boolean;
   disabled?: boolean;
   style?: React.CSSProperties;
+  type?: "button" | "submit" | "reset";
 }
 
 export function Btn({
@@ -64,6 +65,7 @@ export function Btn({
   small,
   disabled,
   style,
+  type = "button",
 }: BtnProps) {
   const base: React.CSSProperties = {
     display: "inline-flex",
@@ -88,7 +90,7 @@ export function Btn({
 
   return (
     <button
-      type="button"
+      type={type}
       onClick={disabled ? undefined : onClick}
       style={{ ...base, ...variants[variant], ...(style ?? {}) }}
     >
