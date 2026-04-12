@@ -65,7 +65,7 @@ export function TestRunHistoryPanel({
         <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-8 custom-scrollbar">
           {loading ? (
             <div className="flex-1 flex flex-col items-center justify-center gap-3 opacity-50">
-              <span className="material-symbols-outlined animate-spin text-3xl">loading</span>
+              <span className="material-symbols-outlined text-3xl">loading</span>
               <p className="text-sm font-medium">Fetching history...</p>
             </div>
           ) : runs.length === 0 ? (
@@ -88,8 +88,8 @@ export function TestRunHistoryPanel({
                   </thead>
                   <tbody className="text-sm">
                     {runs.map((run) => (
-                      <tr 
-                        key={run.id} 
+                      <tr
+                        key={run.id}
                         onClick={() => setSelectedId(run.id)}
                         className={`border-b border-border-color/50 last:border-0 cursor-pointer transition-colors ${selectedId === run.id ? 'bg-primary/5' : 'hover:bg-background-light'}`}
                       >
@@ -97,7 +97,7 @@ export function TestRunHistoryPanel({
                           {new Date(run.created_at).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}
                         </td>
                         <td className="px-4 py-3">
-                           <span className={`px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-wider border ${getStatusBadge(run.status)}`}>
+                          <span className={`px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-wider border ${getStatusBadge(run.status)}`}>
                             {run.status}
                           </span>
                         </td>
@@ -118,28 +118,28 @@ export function TestRunHistoryPanel({
               {/* Selected Run Details */}
               {selected ? (
                 <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-top-2 duration-300">
-                   <div className="flex items-center justify-between border-b border-border-color pb-3">
-                      <h3 className="text-text-main font-bold">Session Summary</h3>
-                      <div className="flex items-center gap-4 text-xs text-text-muted">
-                        <span className="flex items-center gap-1">
-                          <span className="material-symbols-outlined text-sm">timer</span>
-                          {selected.duration_seconds ? `${Math.round(selected.duration_seconds)}s` : "--"}
-                        </span>
-                        <span className="font-mono text-[10px] bg-background-light px-2 py-0.5 rounded">
-                          {selected.id.split('-')[0]}
-                        </span>
-                      </div>
-                   </div>
-                   
-                   <div className="prose prose-sm max-w-none prose-p:text-text-main prose-headings:text-text-main prose-strong:text-text-main prose-code:bg-background-light prose-code:rounded prose-code:px-1 prose-pre:bg-background-dark prose-pre:text-gray-300">
-                      {selected.summary ? (
-                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                          {selected.summary}
-                        </ReactMarkdown>
-                      ) : (
-                        <p className="italic text-text-muted">No execution summary provided for this run.</p>
-                      )}
-                   </div>
+                  <div className="flex items-center justify-between border-b border-border-color pb-3">
+                    <h3 className="text-text-main font-bold">Session Summary</h3>
+                    <div className="flex items-center gap-4 text-xs text-text-muted">
+                      <span className="flex items-center gap-1">
+                        <span className="material-symbols-outlined text-sm">timer</span>
+                        {selected.duration_seconds ? `${Math.round(selected.duration_seconds)}s` : "--"}
+                      </span>
+                      <span className="font-mono text-[10px] bg-background-light px-2 py-0.5 rounded">
+                        {selected.id.split('-')[0]}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="prose prose-sm max-w-none prose-p:text-text-main prose-headings:text-text-main prose-strong:text-text-main prose-code:bg-background-light prose-code:rounded prose-code:px-1 prose-pre:bg-background-dark prose-pre:text-gray-300">
+                    {selected.summary ? (
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                        {selected.summary}
+                      </ReactMarkdown>
+                    ) : (
+                      <p className="italic text-text-muted">No execution summary provided for this run.</p>
+                    )}
+                  </div>
                 </div>
               ) : (
                 <div className="py-12 border-2 border-dashed border-border-color rounded-lg flex items-center justify-center bg-background-light/30">

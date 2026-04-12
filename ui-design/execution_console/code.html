@@ -1,16 +1,24 @@
 <!DOCTYPE html>
 
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Testpilot - Execution Console</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Testpilot - Execution Console</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
@@ -40,25 +48,29 @@
             },
         }
     </script>
-<style>
+    <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             margin: 0;
             padding: 0;
-            overflow: hidden; /* Prevent body scroll */
+            overflow: hidden;
+            /* Prevent body scroll */
         }
-        
+
         /* Custom scrollbar for terminal */
         .terminal-scroll::-webkit-scrollbar {
             width: 8px;
         }
+
         .terminal-scroll::-webkit-scrollbar-track {
             background: #111;
         }
+
         .terminal-scroll::-webkit-scrollbar-thumb {
             background: #333;
             border-radius: 4px;
         }
+
         .terminal-scroll::-webkit-scrollbar-thumb:hover {
             background: #444;
         }
@@ -67,144 +79,162 @@
         .steps-scroll::-webkit-scrollbar {
             width: 6px;
         }
+
         .steps-scroll::-webkit-scrollbar-track {
             background: #f1f1f1;
         }
+
         .steps-scroll::-webkit-scrollbar-thumb {
             background: #c1c1c1;
             border-radius: 4px;
         }
     </style>
 </head>
+
 <body class="bg-surface h-screen flex flex-col font-display text-slate-900">
-<!-- Top Bar -->
-<header class="h-12 border-b border-border-color bg-surface flex items-center justify-between px-4 shrink-0">
-<div class="flex items-center gap-4">
-<!-- Back to Main Exception -->
-<button class="text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors">
-<span class="material-symbols-outlined text-xl">arrow_back</span>
-</button>
-<div class="flex items-center gap-2 text-sm">
-<a class="text-slate-500 hover:text-primary font-medium transition-colors" href="#">Story</a>
-<span class="text-slate-300">/</span>
-<span class="text-slate-900 font-semibold tracking-tight">Test Case #4: User Onboarding Flow</span>
-</div>
-<div class="h-4 w-px bg-border-color mx-2"></div>
-<div class="flex items-center gap-2">
-<span class="relative flex h-2.5 w-2.5">
-<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
-</span>
-<span class="text-sm font-medium text-slate-700">Running...</span>
-</div>
-</div>
-<div>
-<button class="bg-error hover:bg-red-600 text-white text-xs font-bold px-4 py-1.5 rounded transition-colors flex items-center gap-1.5">
-<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">stop</span>
+    <!-- Top Bar -->
+    <header class="h-12 border-b border-border-color bg-surface flex items-center justify-between px-4 shrink-0">
+        <div class="flex items-center gap-4">
+            <!-- Back to Main Exception -->
+            <button class="text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-xl">arrow_back</span>
+            </button>
+            <div class="flex items-center gap-2 text-sm">
+                <a class="text-slate-500 hover:text-primary font-medium transition-colors" href="#">Story</a>
+                <span class="text-slate-300">/</span>
+                <span class="text-slate-900 font-semibold tracking-tight">Test Case #4: User Onboarding Flow</span>
+            </div>
+            <div class="h-4 w-px bg-border-color mx-2"></div>
+            <div class="flex items-center gap-2">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+                </span>
+                <span class="text-sm font-medium text-slate-700">Running...</span>
+            </div>
+        </div>
+        <div>
+            <button
+                class="bg-error hover:bg-red-600 text-white text-xs font-bold px-4 py-1.5 rounded transition-colors flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">stop</span>
                 Stop Execution
             </button>
-</div>
-</header>
-<!-- Main Content Area -->
-<main class="flex flex-1 overflow-hidden">
-<!-- Left Pane: Human Steps -->
-<section class="w-[30%] min-w-[300px] border-r border-border-color bg-surface flex flex-col">
-<div class="p-4 border-b border-border-color bg-slate-50 shrink-0">
-<h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Execution Plan</h2>
-<div class="flex items-center gap-2 text-sm text-slate-600">
-<span class="material-symbols-outlined text-sm">schedule</span>
-<span>Started 12s ago</span>
-</div>
-</div>
-<div class="flex-1 overflow-y-auto steps-scroll p-0">
-<!-- Step: Completed -->
-<div class="flex p-4 border-b border-border-color items-start gap-3 bg-white">
-<div class="mt-0.5 shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-success/10 text-success">
-<span class="material-symbols-outlined text-[14px] font-bold">check</span>
-</div>
-<div>
-<p class="text-sm font-medium text-slate-900">Open test-case.com</p>
-<p class="text-xs text-slate-500 mt-0.5">0.8s</p>
-</div>
-</div>
-<!-- Step: Active -->
-<div class="flex p-4 border-b border-border-color items-start gap-3 bg-slate-50 border-l-4 border-l-primary relative">
-<div class="mt-0.5 shrink-0 flex items-center justify-center w-5 h-5 text-primary">
-<span class="material-symbols-outlined text-[16px] animate-spin">progress_activity</span>
-</div>
-<div>
-<p class="text-sm font-semibold text-primary">Find sign up button</p>
-<p class="text-xs text-slate-500 mt-0.5">Running...</p>
-</div>
-</div>
-<!-- Step: Pending -->
-<div class="flex p-4 border-b border-border-color items-start gap-3 bg-white opacity-60">
-<div class="mt-0.5 shrink-0 flex items-center justify-center w-5 h-5 rounded-full border border-slate-300 text-slate-300">
-<span class="text-[10px] font-bold">3</span>
-</div>
-<div>
-<p class="text-sm font-medium text-slate-600">Enter valid credentials</p>
-</div>
-</div>
-<!-- Step: Pending -->
-<div class="flex p-4 border-b border-border-color items-start gap-3 bg-white opacity-60">
-<div class="mt-0.5 shrink-0 flex items-center justify-center w-5 h-5 rounded-full border border-slate-300 text-slate-300">
-<span class="text-[10px] font-bold">4</span>
-</div>
-<div>
-<p class="text-sm font-medium text-slate-600">Submit form</p>
-</div>
-</div>
-<!-- Step: Pending -->
-<div class="flex p-4 border-b border-border-color items-start gap-3 bg-white opacity-60">
-<div class="mt-0.5 shrink-0 flex items-center justify-center w-5 h-5 rounded-full border border-slate-300 text-slate-300">
-<span class="text-[10px] font-bold">5</span>
-</div>
-<div>
-<p class="text-sm font-medium text-slate-600">Verify dashboard redirect</p>
-</div>
-</div>
-</div>
-</section>
-<!-- Right Pane: Terminal CLI Stream -->
-<section class="flex-1 bg-terminal flex flex-col">
-<div class="h-8 border-b border-[#222] bg-[#111] flex items-center px-4 shrink-0">
-<div class="flex gap-1.5">
-<div class="w-2.5 h-2.5 rounded-full bg-[#333]"></div>
-<div class="w-2.5 h-2.5 rounded-full bg-[#333]"></div>
-<div class="w-2.5 h-2.5 rounded-full bg-[#333]"></div>
-</div>
-<span class="text-[#666] text-xs font-mono ml-4">agent-browser --stream</span>
-</div>
-<div class="flex-1 overflow-y-auto terminal-scroll p-4 font-mono text-[13px] leading-relaxed text-terminal-text">
-<div class="mb-2">
-<span class="text-[#666]">14:02:01.100</span> <span class="text-primary font-bold">&gt;</span> <span class="text-white">agent-browser init --session-id=test_8f2a1</span>
-</div>
-<div class="mb-4 text-success">
-<span class="text-[#666]">14:02:01.850</span> [ok] session initialized securely.
+        </div>
+    </header>
+    <!-- Main Content Area -->
+    <main class="flex flex-1 overflow-hidden">
+        <!-- Left Pane: Human Steps -->
+        <section class="w-[30%] min-w-[300px] border-r border-border-color bg-surface flex flex-col">
+            <div class="p-4 border-b border-border-color bg-slate-50 shrink-0">
+                <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Execution Plan</h2>
+                <div class="flex items-center gap-2 text-sm text-slate-600">
+                    <span class="material-symbols-outlined text-sm">schedule</span>
+                    <span>Started 12s ago</span>
                 </div>
-<div class="mb-2">
-<span class="text-[#666]">14:02:01.852</span> <span class="text-primary font-bold">&gt;</span> <span class="text-white">agent-browser open https://test-case.com</span>
-</div>
-<div class="mb-1 text-[#888]">
-<span class="text-[#666]">14:02:02.010</span> [info] resolving DNS...
+            </div>
+            <div class="flex-1 overflow-y-auto steps-scroll p-0">
+                <!-- Step: Completed -->
+                <div class="flex p-4 border-b border-border-color items-start gap-3 bg-white">
+                    <div
+                        class="mt-0.5 shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-success/10 text-success">
+                        <span class="material-symbols-outlined text-[14px] font-bold">check</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-slate-900">Open test-case.com</p>
+                        <p class="text-xs text-slate-500 mt-0.5">0.8s</p>
+                    </div>
                 </div>
-<div class="mb-4 text-success">
-<span class="text-[#666]">14:02:02.650</span> [ok] navigated to target. DOM ready (load: 450ms).
+                <!-- Step: Active -->
+                <div
+                    class="flex p-4 border-b border-border-color items-start gap-3 bg-slate-50 border-l-4 border-l-primary relative">
+                    <div class="mt-0.5 shrink-0 flex items-center justify-center w-5 h-5 text-primary">
+                        <span class="material-symbols-outlined text-[16px]">progress_activity</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-primary">Find sign up button</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Running...</p>
+                    </div>
                 </div>
-<div class="mb-2">
-<span class="text-[#666]">14:02:02.655</span> <span class="text-primary font-bold">&gt;</span> <span class="text-white">agent-browser analyze-dom --target="Sign Up button"</span>
-</div>
-<div class="mb-1 text-[#888]">
-<span class="text-[#666]">14:02:02.700</span> [info] parsing accessibility tree...
+                <!-- Step: Pending -->
+                <div class="flex p-4 border-b border-border-color items-start gap-3 bg-white opacity-60">
+                    <div
+                        class="mt-0.5 shrink-0 flex items-center justify-center w-5 h-5 rounded-full border border-slate-300 text-slate-300">
+                        <span class="text-[10px] font-bold">3</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-slate-600">Enter valid credentials</p>
+                    </div>
                 </div>
-<div class="mb-1 text-[#888]">
-<span class="text-[#666]">14:02:02.950</span> [info] running visual heuristics on 4 candidate nodes...
+                <!-- Step: Pending -->
+                <div class="flex p-4 border-b border-border-color items-start gap-3 bg-white opacity-60">
+                    <div
+                        class="mt-0.5 shrink-0 flex items-center justify-center w-5 h-5 rounded-full border border-slate-300 text-slate-300">
+                        <span class="text-[10px] font-bold">4</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-slate-600">Submit form</p>
+                    </div>
                 </div>
-<div class="mb-1 text-primary">
-<span class="text-[#666]">14:02:03.120</span> <span class="animate-pulse">_</span> <span class="text-[#888]">[running] attempting to locate element...</span>
-</div>
-</div>
-</section>
-</main>
-</body></html>
+                <!-- Step: Pending -->
+                <div class="flex p-4 border-b border-border-color items-start gap-3 bg-white opacity-60">
+                    <div
+                        class="mt-0.5 shrink-0 flex items-center justify-center w-5 h-5 rounded-full border border-slate-300 text-slate-300">
+                        <span class="text-[10px] font-bold">5</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-slate-600">Verify dashboard redirect</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Right Pane: Terminal CLI Stream -->
+        <section class="flex-1 bg-terminal flex flex-col">
+            <div class="h-8 border-b border-[#222] bg-[#111] flex items-center px-4 shrink-0">
+                <div class="flex gap-1.5">
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#333]"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#333]"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#333]"></div>
+                </div>
+                <span class="text-[#666] text-xs font-mono ml-4">agent-browser --stream</span>
+            </div>
+            <div
+                class="flex-1 overflow-y-auto terminal-scroll p-4 font-mono text-[13px] leading-relaxed text-terminal-text">
+                <div class="mb-2">
+                    <span class="text-[#666]">14:02:01.100</span> <span class="text-primary font-bold">&gt;</span> <span
+                        class="text-white">agent-browser init --session-id=test_8f2a1</span>
+                </div>
+                <div class="mb-4 text-success">
+                    <span class="text-[#666]">14:02:01.850</span> [ok] session initialized securely.
+                </div>
+                <div class="mb-2">
+                    <span class="text-[#666]">14:02:01.852</span> <span class="text-primary font-bold">&gt;</span> <span
+                        class="text-white">agent-browser open https://test-case.com</span>
+                </div>
+                <div class="mb-1 text-[#888]">
+                    <span class="text-[#666]">14:02:02.010</span> [info] resolving DNS...
+                </div>
+                <div class="mb-4 text-success">
+                    <span class="text-[#666]">14:02:02.650</span> [ok] navigated to target. DOM ready (load: 450ms).
+                </div>
+                <div class="mb-2">
+                    <span class="text-[#666]">14:02:02.655</span> <span class="text-primary font-bold">&gt;</span> <span
+                        class="text-white">agent-browser analyze-dom --target="Sign Up button"</span>
+                </div>
+                <div class="mb-1 text-[#888]">
+                    <span class="text-[#666]">14:02:02.700</span> [info] parsing accessibility tree...
+                </div>
+                <div class="mb-1 text-[#888]">
+                    <span class="text-[#666]">14:02:02.950</span> [info] running visual heuristics on 4 candidate
+                    nodes...
+                </div>
+                <div class="mb-1 text-primary">
+                    <span class="text-[#666]">14:02:03.120</span> <span class="animate-pulse">_</span> <span
+                        class="text-[#888]">[running] attempting to locate element...</span>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
