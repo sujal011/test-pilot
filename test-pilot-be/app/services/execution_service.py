@@ -25,9 +25,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.agents.browser_agent import browser_agent
+from app.config import settings
 from app.models.test_case import TestCase
 from app.models.test_run import ReplayCommand, TestRun
 from app.services.ai_service import generate_run_summary
+from app.services.streaming_service import viewport_registry
 from app.utils.cli_runner import run_cli
 from app.utils.ws_manager import ws_manager
 
@@ -134,6 +136,21 @@ class ExecutionService:
                 )
                 return run
 
+            # ── Ensure viewport stream is enabled on the correct port ──────────
+            # Reset the stream to ensure it uses the configured port (9223)
+            await run_cli("stream disable")
+            await run_cli(f"stream enable --port {settings.AGENT_BROWSER_STREAM_PORT}")
+
+            # ── Start viewport proxy ──────────────────────────────────────────
+            stream_ok = await viewport_registry.start(run_id_str)
+            if stream_ok:
+                log.info("[run=%s] Viewport stream started on port %s.", run_id_str, settings.AGENT_BROWSER_STREAM_PORT)
+            else:
+                log.warning(
+                    "[run=%s] Could not start viewport proxy (agent-browser not streaming).",
+                    run_id_str,
+                )
+
         # ── Steps 1-N: AI agent executes each natural-language step ──────────
         for step in sorted(test_case.steps, key=lambda s: s.step_order):
             msg_step = (
@@ -227,6 +244,9 @@ class ExecutionService:
 
         log.info("[run=%s] Completed with status=%s", run_id_str, run.status)
         log.debug("[run=%s] Summary: %s", run_id_str, summary)
+
+        # Clean up the viewport proxy now that the run is done
+        await viewport_registry.stop(run_id_str)
 
         return run
 

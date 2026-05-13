@@ -60,15 +60,24 @@ class ViewportProxy:
         Returns True if successful, False if agent-browser isn't streaming yet.
         """
         url = f"ws://localhost:{settings.AGENT_BROWSER_STREAM_PORT}"
-        try:
-            self._ab_ws = await websockets.connect(url, open_timeout=5)
-            self._connected = True
-            self._pump_task = asyncio.create_task(self._pump_frames())
-            log.info("[run=%s] Connected to agent-browser stream at %s", self.run_id, url)
-            return True
-        except Exception as exc:
-            log.warning("[run=%s] Could not connect to agent-browser stream: %s", self.run_id, exc)
-            return False
+        
+        # Retry logic: agent-browser might take a second to bind the port
+        retries = 5
+        for i in range(retries):
+            try:
+                self._ab_ws = await websockets.connect(url, open_timeout=2)
+                self._connected = True
+                self._pump_task = asyncio.create_task(self._pump_frames())
+                log.info("[run=%s] Connected to agent-browser stream at %s (attempt %d)", self.run_id, url, i + 1)
+                return True
+            except Exception as exc:
+                if i < retries - 1:
+                    log.debug("[run=%s] Connection attempt %d failed, retrying in 1s...", self.run_id, i + 1)
+                    await asyncio.sleep(1)
+                else:
+                    log.warning("[run=%s] Could not connect to agent-browser stream after %d attempts: %s", self.run_id, retries, exc)
+                    return False
+        return False
 
     async def stop(self) -> None:
         self._connected = False

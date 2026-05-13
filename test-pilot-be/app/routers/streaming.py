@@ -100,25 +100,30 @@ async def viewport_ws(websocket: WebSocket, run_id: str) -> None:
     """
     await websocket.accept()
 
-    # Auto-start proxy if not already running
-    proxy = viewport_registry.get(run_id)
-    if proxy is None or not proxy.is_connected:
-        ok = await viewport_registry.start(run_id)
+    # Ensure a proxy entry exists for this run (don't fail if browser isn't ready yet)
+    proxy = await viewport_registry.get_or_create(run_id)
+
+    # Try to connect to agent-browser; if it's not up yet that's fine —
+    # the execution service will call start() once the browser opens,
+    # and the frame pump will then push to this client.
+    if not proxy.is_connected:
+        ok = await proxy.start()
         if not ok:
+            # Browser not ready yet — notify the client but keep the socket OPEN.
+            # It will receive frames once the execution service starts the stream.
+            log.debug(
+                "[run=%s] agent-browser not ready yet; client will wait for frames.",
+                run_id,
+            )
             await websocket.send_text(
                 json.dumps({
-                    "type": "error",
-                    "message": (
-                        "agent-browser stream not available. "
-                        "Open a browser session first."
-                    ),
+                    "type": "status",
+                    "connected": False,
+                    "screencasting": False,
+                    "message": "Waiting for browser to start…",
                 })
             )
-            await websocket.close()
-            return
 
-    proxy = viewport_registry.get(run_id)
-    assert proxy is not None
     await proxy.add_client(websocket)
 
     try:
