@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Browser | Live Stream</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo-group">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="32" height="32" rx="8" fill="#3b82f6"/>
+        <path d="M10 16L14 20L22 12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1>Agent Browser</h1>
+      <div class="live-badge">Live</div>
+    </div>
+    <div class="status-indicator">
+      <div id="connection-dot" class="dot disconnected"></div>
+      <span id="connection-text" style="font-size: 0.8rem; color: var(--text-secondary);">Disconnected</span>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="control-group">
+        <label for="ws-url">WebSocket URL</label>
+        <input type="text" id="ws-url" value="ws://127.0.0.1:42485" placeholder="ws://127.0.0.1:42485">
+        <button id="connect-btn" class="btn-primary">Connect Stream</button>
+      </div>
+
+      <div class="control-group">
+        <label>Session Stats</label>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-fps">0</div>
+            <div class="stat-label">FPS</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-latency">--</div>
+            <div class="stat-label">Latency</div>
+          </div>
+          <div class="stat-card" style="grid-column: span 2;">
+            <div class="stat-value" id="stat-res">0 x 0</div>
+            <div class="stat-label">Resolution</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-group" style="flex: 1;">
+        <label>Activity Log</label>
+        <div id="log" style="font-size: 0.75rem; color: var(--text-secondary); background: #1e1e24; border-radius: 8px; padding: 1rem; overflow-y: auto; height: 100%; border: 1px solid var(--border-color); font-family: monospace;">
+          <div>System initialized...</div>
+        </div>
+      </div>
+
+      <button id="clear-log-btn" class="btn-secondary">Clear Log</button>
+    </aside>
+
+    <main class="main-content">
+      <div class="viewport-container" id="viewport">
+        <img id="stream-frame" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Stream Viewport">
+        <div class="interaction-layer" id="interaction-layer"></div>
+      </div>
+
+      <div class="overlay-info">
+        <span>Press <strong>Shift + Click</strong> for Right Click</span>
+        <span>|</span>
+        <span>Scroll to zoom/scroll</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
