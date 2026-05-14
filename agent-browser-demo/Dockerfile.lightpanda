@@ -1,0 +1,46 @@
+# Stage 1: Download binaries
+FROM debian:bookworm-slim AS downloader
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+
+# Download agent-browser v0.27.0 glibc binary (standard Linux)
+RUN curl -L -o /usr/local/bin/agent-browser https://github.com/vercel-labs/agent-browser/releases/download/v0.27.0/agent-browser-linux-x64 \
+    && chmod +x /usr/local/bin/agent-browser
+
+# Download Lightpanda binary (nightly build)
+RUN curl -L -o /usr/local/bin/lightpanda https://github.com/lightpanda-io/browser/releases/download/nightly/lightpanda-x86_64-linux \
+    && chmod +x /usr/local/bin/lightpanda
+
+# Stage 2: Final image
+# We use debian-slim for better compatibility with glibc-linked binaries like Lightpanda
+FROM debian:bookworm-slim
+
+# Set environment variables
+ENV AGENT_BROWSER_ENGINE=lightpanda
+ENV AGENT_BROWSER_STREAM_PORT=9224
+ENV AGENT_BROWSER_HEADLESS=true
+ENV PATH="/usr/local/bin:${PATH}"
+
+# Install minimal runtime dependencies
+RUN apt-get update && apt-get install -y \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy binaries from downloader stage
+COPY --from=downloader /usr/local/bin/agent-browser /usr/local/bin/agent-browser
+COPY --from=downloader /usr/local/bin/lightpanda /usr/local/bin/lightpanda
+
+# Copy entrypoint script
+COPY agent-browser-demo/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+# Create a non-root user
+RUN useradd -m agent && chown -R agent:agent /home/agent
+
+# Expose streaming websocket port
+EXPOSE 9224
+
+USER agent
+WORKDIR /home/agent
+
+# Use the entrypoint script
+ENTRYPOINT ["/entrypoint.sh"]
