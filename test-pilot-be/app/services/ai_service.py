@@ -3,13 +3,13 @@ LLM-powered services:
   - generate_test_cases  : create test cases + steps from a user story
   - generate_run_summary : summarise a completed test run
 """
+
 from __future__ import annotations
 
 import json
 import re
 from typing import Any
 
-from app.config import settings
 from app.llm_factory import get_llm
 from app.schemas import GeneratedTestCase
 
@@ -87,7 +87,10 @@ async def generate_test_cases(
 ) -> list[GeneratedTestCase]:
     llm = get_llm()
 
-    url_display = base_url or "https://example.com  (no URL provided — use a realistic placeholder)"
+    url_display = (
+        base_url
+        or "https://example.com  (no URL provided — use a realistic placeholder)"
+    )
     prompt = GENERATION_PROMPT.format(
         title=title,
         description=description or "(no description)",
@@ -107,10 +110,13 @@ async def generate_test_cases(
     except json.JSONDecodeError as e:
         import logging
         from fastapi import HTTPException
-        logging.error(f"Failed to parse LLM response as JSON: {e}\nRaw output length: {len(raw)}\nRaw output: {raw}")
+
+        logging.error(
+            f"Failed to parse LLM response as JSON: {e}\nRaw output length: {len(raw)}\nRaw output: {raw}"
+        )
         raise HTTPException(
             status_code=502,
-            detail="The AI failed to generate valid JSON (possibly reaching a token limit). Please try again or provide a smaller user story."
+            detail="The AI failed to generate valid JSON (possibly reaching a token limit). Please try again or provide a smaller user story.",
         )
 
 

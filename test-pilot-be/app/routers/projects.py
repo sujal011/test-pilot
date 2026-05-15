@@ -19,6 +19,8 @@ async def create_project(
 ) -> ProjectRead:
     service = ProjectService(db)
     project = await service.create_project(data)
+    await db.commit()
+    await db.refresh(project)
     return ProjectRead.model_validate(project)
 
 
@@ -56,6 +58,8 @@ async def create_story(
     if project is None:
         raise HTTPException(status_code=404, detail="Project not found")
     story = await service.create_story(project_id, data)
+    await db.commit()
+    await db.refresh(story)
     return UserStoryRead.model_validate(story)
 
 

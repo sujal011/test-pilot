@@ -30,6 +30,7 @@ Input event (frontend → browser):
     { "type": "input_keyboard", "eventType": "keyDown",      "key": "Enter", ... }
     { "type": "input_touch",    "eventType": "touchStart",   "touchPoints": [...] }
 """
+
 from __future__ import annotations
 
 import json
@@ -45,6 +46,7 @@ router = APIRouter(tags=["streaming"])
 
 
 # ── REST control endpoints ────────────────────────────────────────────────────
+
 
 @router.post("/testruns/{run_id}/stream/start")
 async def start_stream(run_id: str) -> dict:
@@ -86,6 +88,7 @@ async def stream_status(run_id: str) -> dict:
 
 # ── WebSocket viewport proxy ──────────────────────────────────────────────────
 
+
 @router.websocket("/ws/testruns/{run_id}/viewport")
 async def viewport_ws(websocket: WebSocket, run_id: str) -> None:
     """
@@ -116,12 +119,14 @@ async def viewport_ws(websocket: WebSocket, run_id: str) -> None:
                 run_id,
             )
             await websocket.send_text(
-                json.dumps({
-                    "type": "status",
-                    "connected": False,
-                    "screencasting": False,
-                    "message": "Waiting for browser to start…",
-                })
+                json.dumps(
+                    {
+                        "type": "status",
+                        "connected": False,
+                        "screencasting": False,
+                        "message": "Waiting for browser to start…",
+                    }
+                )
             )
 
     await proxy.add_client(websocket)

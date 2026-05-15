@@ -17,6 +17,7 @@ Architecture:
         ↕  (websockets client)
   agent-browser WS server (localhost:AGENT_BROWSER_STREAM_PORT)
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -26,7 +27,6 @@ from typing import Any
 
 import websockets
 from fastapi import WebSocket
-from starlette.websockets import WebSocketDisconnect
 
 from app.config import settings
 
@@ -60,7 +60,7 @@ class ViewportProxy:
         Returns True if successful, False if agent-browser isn't streaming yet.
         """
         url = f"ws://localhost:{settings.AGENT_BROWSER_STREAM_PORT}"
-        
+
         # Retry logic: agent-browser might take a second to bind the port
         retries = 5
         for i in range(retries):
@@ -68,14 +68,28 @@ class ViewportProxy:
                 self._ab_ws = await websockets.connect(url, open_timeout=2)
                 self._connected = True
                 self._pump_task = asyncio.create_task(self._pump_frames())
-                log.info("[run=%s] Connected to agent-browser stream at %s (attempt %d)", self.run_id, url, i + 1)
+                log.info(
+                    "[run=%s] Connected to agent-browser stream at %s (attempt %d)",
+                    self.run_id,
+                    url,
+                    i + 1,
+                )
                 return True
             except Exception as exc:
                 if i < retries - 1:
-                    log.debug("[run=%s] Connection attempt %d failed, retrying in 1s...", self.run_id, i + 1)
+                    log.debug(
+                        "[run=%s] Connection attempt %d failed, retrying in 1s...",
+                        self.run_id,
+                        i + 1,
+                    )
                     await asyncio.sleep(1)
                 else:
-                    log.warning("[run=%s] Could not connect to agent-browser stream after %d attempts: %s", self.run_id, retries, exc)
+                    log.warning(
+                        "[run=%s] Could not connect to agent-browser stream after %d attempts: %s",
+                        self.run_id,
+                        retries,
+                        exc,
+                    )
                     return False
         return False
 
@@ -91,14 +105,20 @@ class ViewportProxy:
     async def add_client(self, ws: WebSocket) -> None:
         """Register a new frontend WebSocket client."""
         self._clients.append(ws)
-        log.debug("[run=%s] Viewport client added (%d total)", self.run_id, len(self._clients))
+        log.debug(
+            "[run=%s] Viewport client added (%d total)", self.run_id, len(self._clients)
+        )
 
     def remove_client(self, ws: WebSocket) -> None:
         try:
             self._clients.remove(ws)
         except ValueError:
             pass
-        log.debug("[run=%s] Viewport client removed (%d remaining)", self.run_id, len(self._clients))
+        log.debug(
+            "[run=%s] Viewport client removed (%d remaining)",
+            self.run_id,
+            len(self._clients),
+        )
 
     async def forward_input(self, payload: dict[str, Any]) -> None:
         """
@@ -111,7 +131,11 @@ class ViewportProxy:
             try:
                 await self._ab_ws.send(json.dumps(payload))
             except Exception as exc:
-                log.warning("[run=%s] Failed to forward input to agent-browser: %s", self.run_id, exc)
+                log.warning(
+                    "[run=%s] Failed to forward input to agent-browser: %s",
+                    self.run_id,
+                    exc,
+                )
 
     @property
     def is_connected(self) -> bool:
@@ -142,6 +166,7 @@ class ViewportProxy:
 
 
 # ── Global registry: run_id → ViewportProxy ──────────────────────────────────
+
 
 class _ProxyRegistry:
     def __init__(self) -> None:

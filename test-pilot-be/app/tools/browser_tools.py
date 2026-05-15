@@ -5,11 +5,10 @@ Tool 1  – run_cli_command     : generic pass-through for any agent-browser arg
 Tool 2  – open_browser        : convenience wrapper for `agent-browser open <url>`
 Tool 3  – execute_browser_action : convenience wrapper for snapshot / click / fill / assert etc.
 """
+
 from __future__ import annotations
 
 import asyncio
-from typing import Any
-
 from langchain_core.tools import StructuredTool
 from pydantic import BaseModel, Field
 
@@ -17,6 +16,7 @@ from app.utils.cli_runner import CLIResult, run_cli
 
 
 # ── schemas ───────────────────────────────────────────────────────────────────
+
 
 class RunCLIInput(BaseModel):
     args: str = Field(
@@ -36,16 +36,17 @@ class BrowserActionInput(BaseModel):
             "Examples:\n"
             "  snapshot\n"
             "  click @e2\n"
-            "  fill @e3 \"test@example.com\"\n"
+            '  fill @e3 "test@example.com"\n'
             "  get text @e1\n"
             "  screenshot page.png\n"
-            "  assert-visible \".dashboard\"\n"
+            '  assert-visible ".dashboard"\n'
             "  close"
         )
     )
 
 
 # ── implementation helpers ────────────────────────────────────────────────────
+
 
 def _fmt(result: CLIResult) -> str:
     lines = [f"$ {result.command}"]
@@ -62,6 +63,7 @@ def _run(args: str) -> str:
 
 
 # ── tool functions ────────────────────────────────────────────────────────────
+
 
 def run_cli_command(args: str) -> str:
     """Run any agent-browser command by passing raw args."""

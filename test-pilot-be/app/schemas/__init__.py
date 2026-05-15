@@ -3,10 +3,11 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 # ── Project ──────────────────────────────────────────────────────────────────
+
 
 class ProjectCreate(BaseModel):
     name: str
@@ -26,6 +27,7 @@ class ProjectRead(BaseModel):
 
 
 # ── UserStory ─────────────────────────────────────────────────────────────────
+
 
 class UserStoryCreate(BaseModel):
     title: str
@@ -47,6 +49,7 @@ class UserStoryRead(BaseModel):
 
 # ── TestStep ──────────────────────────────────────────────────────────────────
 
+
 class TestStepRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -62,6 +65,7 @@ class TestStepUpdate(BaseModel):
 
 # ── TestCase ──────────────────────────────────────────────────────────────────
 
+
 class TestCaseRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -71,10 +75,11 @@ class TestCaseRead(BaseModel):
     title: str
     description: str | None
     replay_commands: list[str] | None = None
-    steps: list[TestStepRead] = []
+    steps: list[TestStepRead] = Field(default_factory=list)
 
 
 # ── TestRun ───────────────────────────────────────────────────────────────────
+
 
 class TestRunRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -91,6 +96,7 @@ class TestRunRead(BaseModel):
 
 # ── ReplayCommand ─────────────────────────────────────────────────────────────
 
+
 class ReplayCommandRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -103,6 +109,7 @@ class ReplayCommandRead(BaseModel):
 
 
 # ── AI Generation ─────────────────────────────────────────────────────────────
+
 
 class GeneratedStep(BaseModel):
     step: str

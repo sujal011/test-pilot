@@ -5,6 +5,7 @@ AGENT_BROWSER_STREAM_PORT is injected into every subprocess environment so
 agent-browser automatically starts its viewport WebSocket server on that port,
 enabling live pair-browsing without any extra configuration.
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -19,7 +20,7 @@ from app.config import settings
 
 @dataclass
 class CLIResult:
-    command: str          # full command string that was executed
+    command: str  # full command string that was executed
     stdout: str
     stderr: str
     exit_code: int
@@ -67,6 +68,7 @@ async def run_cli(args: str) -> CLIResult:
             shell=sys.platform == "win32",
             capture_output=True,
             env=_subprocess_env(),
+            timeout=settings.AGENT_BROWSER_COMMAND_TIMEOUT_SECONDS,
         )
 
     try:
@@ -78,6 +80,19 @@ async def run_cli(args: str) -> CLIResult:
             stdout="",
             stderr="agent-browser binary not found. Install it with: npm install -g agent-browser",
             exit_code=127,
+        )
+    except subprocess.TimeoutExpired as exc:
+        stdout = (exc.stdout or b"").decode("utf-8", errors="replace").strip()
+        stderr = (exc.stderr or b"").decode("utf-8", errors="replace").strip()
+        timeout_message = (
+            f"agent-browser command timed out after "
+            f"{settings.AGENT_BROWSER_COMMAND_TIMEOUT_SECONDS} seconds"
+        )
+        return CLIResult(
+            command=full_cmd,
+            stdout=stdout,
+            stderr="\n".join(part for part in [stderr, timeout_message] if part),
+            exit_code=124,
         )
 
     return CLIResult(

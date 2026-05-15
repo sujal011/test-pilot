@@ -14,6 +14,7 @@ Execution order:
   4. Persist every CLI command as a ReplayCommand.
   5. Generate an LLM summary and update TestRun.status.
 """
+
 from __future__ import annotations
 
 import logging
@@ -101,7 +102,9 @@ class ExecutionService:
                 timestamp=datetime.utcnow(),
             )
             self.db.add(rc0)
-            step_outputs.append(f"$ {open_result.command}\n{open_result.combined_output}")
+            step_outputs.append(
+                f"$ {open_result.command}\n{open_result.combined_output}"
+            )
             log.info(
                 "[run=%s] CLI: %s\n%s",
                 run_id_str,
@@ -126,7 +129,9 @@ class ExecutionService:
                 # Don't proceed if we can't even open the page
                 await self.db.flush()
                 run.status = "failed"
-                run.summary = f"Could not open base URL {base_url}: {open_result.stderr}"
+                run.summary = (
+                    f"Could not open base URL {base_url}: {open_result.stderr}"
+                )
                 await self.db.flush()
                 await self.db.refresh(run)
                 await ws_manager.send_status(run_id_str, "failed")
@@ -144,7 +149,11 @@ class ExecutionService:
             # ── Start viewport proxy ──────────────────────────────────────────
             stream_ok = await viewport_registry.start(run_id_str)
             if stream_ok:
-                log.info("[run=%s] Viewport stream started on port %s.", run_id_str, settings.AGENT_BROWSER_STREAM_PORT)
+                log.info(
+                    "[run=%s] Viewport stream started on port %s.",
+                    run_id_str,
+                    settings.AGENT_BROWSER_STREAM_PORT,
+                )
             else:
                 log.warning(
                     "[run=%s] Could not start viewport proxy (agent-browser not streaming).",
@@ -168,23 +177,26 @@ class ExecutionService:
                     chat_history=chat_history,
                 )
 
-                for action, tool_output in agent_result.get("intermediate_steps", []):
-                    cmd_str = _extract_command_str(action)
+                for tool_call in agent_result.get("tool_calls", []):
+                    cmd_str = tool_call["command"]
+                    tool_output = tool_call.get("output", "")
+                    exit_code = tool_call.get("exit_code", 0)
                     rc = ReplayCommand(
                         test_run_id=run.id,
                         command=cmd_str,
                         output=str(tool_output),
-                        exit_code=0,
+                        exit_code=exit_code,
                         timestamp=datetime.utcnow(),
                     )
                     self.db.add(rc)
                     step_outputs.append(f"$ {cmd_str}\n{tool_output}")
                     log.info("[run=%s] CLI: %s\n%s", run_id_str, cmd_str, tool_output)
                     await ws_manager.send_command(
-                        run_id_str, cmd_str, str(tool_output), 0
+                        run_id_str, cmd_str, str(tool_output), exit_code
                     )
 
                 from langchain_core.messages import AIMessage, HumanMessage
+
                 chat_history.append(HumanMessage(content=step.natural_language_step))
                 chat_history.append(AIMessage(content=agent_result.get("output", "")))
 
@@ -192,7 +204,9 @@ class ExecutionService:
                 overall_success = False
                 error_msg = str(exc)
                 log.error("[run=%s] Step failed: %s", run_id_str, error_msg)
-                await ws_manager.send_log(run_id_str, "error", f"Step failed: {error_msg}")
+                await ws_manager.send_log(
+                    run_id_str, "error", f"Step failed: {error_msg}"
+                )
 
                 rc = ReplayCommand(
                     test_run_id=run.id,
@@ -220,7 +234,7 @@ class ExecutionService:
         run.status = "passed" if overall_success else "failed"
         run.summary = summary
         run.ended_at = datetime.utcnow()
-        
+
         if overall_success:
             await self.db.flush()
             result = await self.db.execute(
@@ -231,8 +245,7 @@ class ExecutionService:
             all_rc = result.scalars().all()
             # Store the sequence of commands in the test case for quick replay
             test_case.replay_commands = [
-                rc.command for rc in all_rc 
-                if not rc.command.startswith("[step ")
+                rc.command for rc in all_rc if not rc.command.startswith("[step ")
             ]
             self.db.add(test_case)
 
@@ -277,7 +290,7 @@ class ExecutionService:
         overall_success = True
 
         for i, cmd_str in enumerate(test_case.replay_commands):
-            msg_step = f"[{i+1}/{len(test_case.replay_commands)}] {cmd_str}"
+            msg_step = f"[{i + 1}/{len(test_case.replay_commands)}] {cmd_str}"
             log.info("[run=%s] %s", run_id_str, msg_step)
             await ws_manager.send_log(run_id_str, "info", msg_step)
 
@@ -303,7 +316,9 @@ class ExecutionService:
                 overall_success = False
                 error_msg = str(exc)
                 log.error("[run=%s] Command failed: %s", run_id_str, error_msg)
-                await ws_manager.send_log(run_id_str, "error", f"Command failed: {error_msg}")
+                await ws_manager.send_log(
+                    run_id_str, "error", f"Command failed: {error_msg}"
+                )
 
                 rc = ReplayCommand(
                     test_run_id=run.id,
@@ -313,7 +328,7 @@ class ExecutionService:
                     timestamp=datetime.utcnow(),
                 )
                 self.db.add(rc)
-                step_outputs.append(f"[Command {i+1}] ERROR: {error_msg}")
+                step_outputs.append(f"[Command {i + 1}] ERROR: {error_msg}")
                 break
 
         run.status = "passed" if overall_success else "failed"
@@ -326,7 +341,9 @@ class ExecutionService:
         await ws_manager.send_status(run_id_str, run.status)
         return run
 
-    async def get_test_runs_for_test_case(self, test_case_id: uuid.UUID) -> list[TestRun]:
+    async def get_test_runs_for_test_case(
+        self, test_case_id: uuid.UUID
+    ) -> list[TestRun]:
         result = await self.db.execute(
             select(TestRun)
             .where(TestRun.test_case_id == test_case_id)
@@ -336,9 +353,7 @@ class ExecutionService:
 
     async def get_recent_runs(self, limit: int = 10) -> list[TestRun]:
         result = await self.db.execute(
-            select(TestRun)
-            .order_by(TestRun.created_at.desc())
-            .limit(limit)
+            select(TestRun).order_by(TestRun.created_at.desc()).limit(limit)
         )
         return list(result.scalars().all())
 
@@ -361,18 +376,3 @@ class ExecutionService:
             result = await run_cli(raw)
             outputs.append(result.combined_output)
         return outputs
-
-
-def _extract_command_str(action) -> str:
-    try:
-        tool_input = action.tool_input
-        if isinstance(tool_input, dict):
-            args = (
-                tool_input.get("args")
-                or tool_input.get("action")
-                or tool_input.get("url", "")
-            )
-            return f"agent-browser {args}"
-        return f"agent-browser {tool_input}"
-    except Exception:
-        return str(action)

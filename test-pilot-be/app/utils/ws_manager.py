@@ -1,11 +1,8 @@
-import asyncio
 import json
-import uuid
 from collections import defaultdict
 from typing import Any
 
 from fastapi import WebSocket
-from starlette.websockets import WebSocketDisconnect
 
 
 class ConnectionManager:
@@ -38,7 +35,9 @@ class ConnectionManager:
                 pass
 
     async def send_log(self, run_id: str, level: str, message: str) -> None:
-        await self.broadcast(run_id, {"type": "log", "level": level, "message": message})
+        await self.broadcast(
+            run_id, {"type": "log", "level": level, "message": message}
+        )
 
     async def send_command(
         self,

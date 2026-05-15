@@ -1,19 +1,19 @@
 """
-LangChain ReAct agent that translates natural-language test steps into
-agent-browser CLI commands and executes them.
+LangChain agent that translates natural-language test steps into agent-browser
+CLI tool calls.
 
-base_url is injected into the system prompt so the agent knows the root of
-the application under test and can build correct URLs without guessing.
+`base_url` is injected into the system prompt so the agent knows the root of the
+application under test and can build correct URLs without guessing.
 """
+
 from __future__ import annotations
 
 import asyncio
-from typing import Any
+import re
+from typing import Any, TypedDict
 
 from langchain.agents import create_agent
-from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 
-from app.config import settings
 from app.llm_factory import get_llm
 from app.tools.browser_tools import ALL_TOOLS
 from app.utils.ws_manager import ws_manager
@@ -46,24 +46,31 @@ Rules:
 """
 
 
+class BrowserToolCall(TypedDict):
+    command: str
+    output: str
+    exit_code: int
+
+
 def _system_prompt(base_url: str | None) -> str:
     url = base_url or "unknown (no base URL provided — use your best judgment)"
     return _BASE_SYSTEM.format(base_url=url)
 
 
 def _build_executor(base_url: str | None) -> Any:
-    llm = get_llm()
-
-    agent = create_agent(model=llm, tools=ALL_TOOLS, system_prompt=_system_prompt(base_url))
-    return agent
+    return create_agent(
+        model=get_llm(),
+        tools=ALL_TOOLS,
+        system_prompt=_system_prompt(base_url),
+    )
 
 
 class BrowserAgent:
     """
-    Stateless wrapper around LangChain AgentExecutor.
+    Stateless wrapper around a LangChain agent.
 
-    A new executor is built per-step so the base_url can be baked into the
-    system prompt without sharing mutable state across concurrent runs.
+    A new executor is built per-step so the base URL is baked into the system
+    prompt without sharing mutable state across concurrent runs.
     """
 
     async def execute_step(
@@ -74,77 +81,106 @@ class BrowserAgent:
         chat_history: list | None = None,
     ) -> dict[str, Any]:
         """
-        Execute a single natural-language test step.
+        Execute one natural-language test step.
 
-        Returns a dict with:
-          output             – agent's final text response
-          intermediate_steps – list of (AgentAction, tool_output) tuples
+        The returned `tool_calls` are normalized agent-browser commands that the
+        execution service can persist as replay commands.
         """
         await ws_manager.send_log(run_id, "info", f"▶ Step: {step}")
 
         executor = _build_executor(base_url)
+        messages = [*(chat_history or []), ("user", step)]
 
-        messages = []
-        if chat_history:
-            messages.extend(chat_history)
-        messages.append(("user", step))
-
-        result = await asyncio.get_event_loop().run_in_executor(
+        loop = asyncio.get_running_loop()
+        result = await loop.run_in_executor(
             None,
-            lambda: executor.invoke(
-                {
-                    "messages": messages,
-                }
-            ),
+            lambda: executor.invoke({"messages": messages}),
         )
 
         messages_out = result.get("messages", [])
-        output = ""
-        if messages_out:
-            last_msg = messages_out[-1]
-            if hasattr(last_msg, "content"):
-                if getattr(last_msg, "type", "") == "ai" and isinstance(last_msg.content, list) and len(last_msg.content) > 0:
-                    if isinstance(last_msg.content[0], dict) and "text" in last_msg.content[0]:
-                        output = last_msg.content[0]["text"]
-                    else:
-                        output = str(last_msg.content)
-                elif isinstance(last_msg.content, str):
-                    output = last_msg.content
-                else:
-                    output = str(last_msg.content)
+        output = _extract_final_output(messages_out)
+        tool_calls = _extract_tool_calls(messages_out)
 
-        for i, msg in enumerate(messages_out):
-            if hasattr(msg, "tool_calls") and msg.tool_calls:
-                for tool_call in msg.tool_calls:
-                    tool_output = ""
-                    for next_msg in messages_out[i+1:]:
-                        if getattr(next_msg, "type", "") == "tool" and getattr(next_msg, "tool_call_id", "") == tool_call.get("id"):
-                            tool_output = next_msg.content
-                            break
-                    cmd = _extract_command(tool_call)
-                    await ws_manager.send_command(run_id, cmd, str(tool_output), 0)
-                    await ws_manager.send_log(run_id, "debug", f"  ↳ {cmd}\n{tool_output}")
+        for tool_call in tool_calls:
+            await ws_manager.send_log(
+                run_id,
+                "debug",
+                f"  ↳ {tool_call['command']}\n{tool_call['output']}",
+            )
 
         await ws_manager.send_log(run_id, "info", f"✓ {output}")
-        return {"output": output, "messages": messages_out}
+        return {"output": output, "messages": messages_out, "tool_calls": tool_calls}
 
 
-def _extract_command(action: Any) -> str:
-    try:
-        if isinstance(action, dict) and "args" in action:
-            tool_input = action["args"]
-        else:
-            tool_input = getattr(action, "tool_input", None)
+def _extract_final_output(messages: list[Any]) -> str:
+    if not messages:
+        return ""
 
-        if isinstance(tool_input, dict):
-            args = tool_input.get("args") or tool_input.get("action") or tool_input.get("url", "")
-            return f"agent-browser {args}"
-        elif tool_input:
-            return f"agent-browser {tool_input}"
-    except Exception:
-        pass
-    return str(action)
+    content = getattr(messages[-1], "content", "")
+    if isinstance(content, str):
+        return content
+
+    if isinstance(content, list):
+        parts: list[str] = []
+        for part in content:
+            if isinstance(part, dict):
+                parts.append(str(part.get("text") or part.get("content") or part))
+            else:
+                parts.append(str(getattr(part, "text", part)))
+        return "".join(parts)
+
+    return str(content)
 
 
-# Singleton — safe to reuse because executors are built per-step
+def _extract_tool_calls(messages: list[Any]) -> list[BrowserToolCall]:
+    tool_results_by_id = _tool_results_by_id(messages)
+    calls: list[BrowserToolCall] = []
+
+    for message in messages:
+        for tool_call in getattr(message, "tool_calls", []) or []:
+            command = _extract_command(tool_call)
+            output = str(tool_results_by_id.get(tool_call.get("id", ""), ""))
+            calls.append(
+                {
+                    "command": command,
+                    "output": output,
+                    "exit_code": _extract_exit_code(output),
+                }
+            )
+
+    return calls
+
+
+def _tool_results_by_id(messages: list[Any]) -> dict[str, str]:
+    results: dict[str, str] = {}
+    for message in messages:
+        if getattr(message, "type", "") != "tool":
+            continue
+        tool_call_id = getattr(message, "tool_call_id", "")
+        if tool_call_id:
+            results[tool_call_id] = str(getattr(message, "content", ""))
+    return results
+
+
+def _extract_exit_code(output: str) -> int:
+    match = re.search(r"\[exit (\d+)\]", output)
+    return int(match.group(1)) if match else 0
+
+
+def _extract_command(tool_call: dict[str, Any]) -> str:
+    name = tool_call.get("name", "")
+    args = tool_call.get("args") or {}
+
+    if name == "open_browser":
+        return f"agent-browser open {args.get('url', '')}".strip()
+
+    if name == "execute_browser_action":
+        return f"agent-browser {args.get('action', '')}".strip()
+
+    if name == "run_cli_command":
+        return f"agent-browser {args.get('args', '')}".strip()
+
+    return f"{name} {args}".strip()
+
+
 browser_agent = BrowserAgent()

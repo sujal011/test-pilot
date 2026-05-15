@@ -58,6 +58,7 @@ async def replay_run(
 
 # ── WebSocket live log stream ─────────────────────────────────────────────────
 
+
 @router.websocket("/ws/testruns/{run_id}")
 async def websocket_run_logs(websocket: WebSocket, run_id: str) -> None:
     """
