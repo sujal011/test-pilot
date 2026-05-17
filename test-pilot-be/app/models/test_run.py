@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, String, Text, func
+from sqlalchemy import DateTime, ForeignKey, Index, String, Text, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -10,6 +10,10 @@ from app.database import Base
 
 class TestRun(Base):
     __tablename__ = "test_runs"
+    __table_args__ = (
+        Index("ix_test_runs_created_at", "created_at"),
+        Index("ix_test_runs_test_case_created_at", "test_case_id", "created_at"),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
@@ -28,8 +32,10 @@ class TestRun(Base):
     ended_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
-    # manual | schedule
-    trigger_type: Mapped[str] = mapped_column(String(20), nullable=False, default="manual")
+    # ai | replay | manual | schedule
+    trigger_type: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="manual"
+    )
 
     @property
     def duration_seconds(self) -> float | None:
@@ -48,6 +54,9 @@ class TestRun(Base):
 
 class ReplayCommand(Base):
     __tablename__ = "replay_commands"
+    __table_args__ = (
+        Index("ix_replay_commands_test_run_timestamp", "test_run_id", "timestamp"),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
@@ -64,4 +73,6 @@ class ReplayCommand(Base):
         DateTime(timezone=True), server_default=func.now()
     )
 
-    test_run: Mapped[TestRun] = relationship("TestRun", back_populates="replay_commands")
+    test_run: Mapped[TestRun] = relationship(
+        "TestRun", back_populates="replay_commands"
+    )

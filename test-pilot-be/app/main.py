@@ -17,6 +17,7 @@ from app.config import settings
 from app.database import init_db
 from app.routers import projects, stories, test_cases, test_runs
 from app.routers import streaming
+from app.utils.ws_manager import ws_manager
 
 logging.basicConfig(
     level=getattr(logging, settings.LOG_LEVEL, logging.INFO),
@@ -49,6 +50,7 @@ app.include_router(streaming.router)
 @app.on_event("startup")
 async def on_startup() -> None:
     await init_db()
+    asyncio.create_task(ws_manager.start_relay())
 
 
 @app.get("/health")

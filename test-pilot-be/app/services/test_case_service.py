@@ -53,7 +53,9 @@ class TestCaseService:
         await self.db.refresh(test_case)
         return test_case
 
-    async def get_test_case_with_steps(self, test_case_id: uuid.UUID) -> TestCase | None:
+    async def get_test_case_with_steps(
+        self, test_case_id: uuid.UUID
+    ) -> TestCase | None:
         result = await self.db.execute(
             select(TestCase)
             .options(selectinload(TestCase.steps))

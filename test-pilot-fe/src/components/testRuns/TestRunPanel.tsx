@@ -188,8 +188,8 @@ export function TestRunPanel({ testCaseId, testCaseTitle, onClose }: TestRunPane
                         <div key={logKey} className="flex gap-3 animate-in fade-in duration-300 slide-in-from-left-2">
                           <span className="text-gray-700 shrink-0 select-none">[{i + 1}]</span>
                           <span className={log.level === "error" ? "text-error" : log.level === "debug" ? "text-gray-500" : "text-gray-300"}>
-                            <span className="opacity-50 mr-2 uppercase tracking-tight font-bold">{log.level}:</span>
-                            {log.message as string}
+                            <span className="opacity-50 mr-2 uppercase tracking-tight font-bold">{String(log.level)}:</span>
+                            {String(log.message)}
                           </span>
                         </div>
                       );
@@ -203,9 +203,9 @@ export function TestRunPanel({ testCaseId, testCaseTitle, onClose }: TestRunPane
                               <span className="material-symbols-outlined text-[14px]">arrow_right_alt</span>
                               {log.command as string}
                             </div>
-                            {"output" in log && log.output && (
+                            {"output" in log && Boolean(log.output) && (
                               <div className="bg-white/5 border border-white/5 rounded p-3 text-gray-400 mt-1 whitespace-pre-wrap text-[11px]">
-                                {log.output as string}
+                                {String(log.output)}
                               </div>
                             )}
                           </div>

@@ -3,10 +3,10 @@ from __future__ import annotations
 from typing import List
 import uuid
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database import AsyncSessionLocal, get_db
+from app.database import get_db
 from app.schemas import TestCaseRead, TestRunRead, TestStepRead, TestStepUpdate
 from app.services.test_case_service import TestCaseService
 
@@ -63,6 +63,8 @@ async def update_test_step(
     step = await service.update_step(step_id, data.natural_language_step)
     if step is None:
         raise HTTPException(status_code=404, detail="Test step not found")
+    await db.commit()
+    await db.refresh(step)
     return TestStepRead.model_validate(step)
 
 
@@ -73,7 +75,6 @@ async def update_test_step(
 )
 async def run_test_case(
     test_case_id: uuid.UUID,
-    background_tasks: BackgroundTasks,
     use_ai: bool = True,
     db: AsyncSession = Depends(get_db),
 ) -> TestRunRead:
@@ -90,97 +91,31 @@ async def run_test_case(
     tc = await tc_service.get_test_case_with_steps(test_case_id)
     if tc is None:
         raise HTTPException(status_code=404, detail="Test case not found")
-        
-    if not use_ai and not tc.replay_commands:
-        raise HTTPException(status_code=400, detail="No replay commands available for this test case. Run with AI first.")
 
-    run = TestRun(test_case_id=test_case_id, status="pending")
+    if not use_ai and not tc.replay_commands:
+        raise HTTPException(
+            status_code=400,
+            detail="No replay commands available for this test case. Run with AI first.",
+        )
+
+    run = TestRun(
+        test_case_id=test_case_id,
+        status="pending",
+        trigger_type="ai" if use_ai else "replay",
+    )
     db.add(run)
-    # flush() assigns the PK but does NOT persist — we must commit so that
-    # the background task's fresh session can actually find this row.
+    # flush() assigns the PK; commit below makes it visible to the runner.
     await db.flush()
     await db.refresh(run)
     run_id = run.id
     run_read = TestRunRead.model_validate(run)
 
-    # Commit NOW so the TestRun row is visible to the background session.
+    # Commit NOW so the runner process can claim this row.
     await db.commit()
-    log.info("[run=%s] TestRun committed, scheduling background execution. use_ai=%s", run_id, use_ai)
+    log.info(
+        "[run=%s] TestRun queued for runner execution. use_ai=%s",
+        run_id,
+        use_ai,
+    )
 
-    if use_ai:
-        background_tasks.add_task(_execute_in_background, run_id, test_case_id)
-    else:
-        background_tasks.add_task(_execute_fast_in_background, run_id, test_case_id)
     return run_read
-
-
-async def _execute_in_background(run_id: uuid.UUID, test_case_id: uuid.UUID) -> None:
-    import logging
-    from sqlalchemy import select
-    from app.models.test_run import TestRun
-    from app.services.execution_service import ExecutionService
-    from app.utils.ws_manager import ws_manager
-
-    log = logging.getLogger(__name__)
-    log.info("[run=%s] Background execution task started.", run_id)
-
-    async with AsyncSessionLocal() as session:
-        try:
-            result = await session.execute(select(TestRun).where(TestRun.id == run_id))
-            run = result.scalar_one_or_none()
-            if run is None:
-                log.error(
-                    "[run=%s] TestRun not found in background task — "
-                    "did the HTTP handler commit before scheduling?",
-                    run_id,
-                )
-                return
-
-            log.info("[run=%s] Found TestRun, handing off to ExecutionService.", run_id)
-            service = ExecutionService(session)
-            await service._run_existing(run, test_case_id)
-            await session.commit()
-            log.info("[run=%s] Background execution finished and committed.", run_id)
-        except Exception as exc:
-            log.exception("[run=%s] Background execution crashed: %s", run_id, exc)
-            await session.rollback()
-            await ws_manager.send_log(str(run_id), "error", f"Run crashed: {exc}")
-            await ws_manager.send_status(str(run_id), "error")
-
-
-async def _execute_fast_in_background(run_id: uuid.UUID, test_case_id: uuid.UUID) -> None:
-    import logging
-    from sqlalchemy import select
-    from app.models.test_run import TestRun
-    from app.models.test_case import TestCase
-    from app.services.execution_service import ExecutionService
-    from app.utils.ws_manager import ws_manager
-    log = logging.getLogger(__name__)
-    log.info("[run=%s] Background execution fast task started.", run_id)
-
-    async with AsyncSessionLocal() as session:
-        try:
-            result = await session.execute(select(TestRun).where(TestRun.id == run_id))
-            run = result.scalar_one_or_none()
-            if run is None:
-                log.error(
-                    "[run=%s] TestRun not found in background task.", run_id
-                )
-                return
-                
-            result = await session.execute(select(TestCase).where(TestCase.id == test_case_id))
-            test_case = result.scalar_one_or_none()
-            if test_case is None:
-                log.error("[run=%s] TestCase not found in fast background task.", run_id)
-                return
-
-            log.info("[run=%s] Found TestRun, handing off to ExecutionService fast replay.", run_id)
-            service = ExecutionService(session)
-            await service._run_existing_fast(run, test_case)
-            await session.commit()
-            log.info("[run=%s] Background fast execution finished and committed.", run_id)
-        except Exception as exc:
-            log.exception("[run=%s] Background fast execution crashed: %s", run_id, exc)
-            await session.rollback()
-            await ws_manager.send_log(str(run_id), "error", f"Fast run crashed: {exc}")
-            await ws_manager.send_status(str(run_id), "error")

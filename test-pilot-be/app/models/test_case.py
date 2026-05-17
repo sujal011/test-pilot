@@ -1,6 +1,6 @@
 import uuid
 
-from sqlalchemy import ForeignKey, Integer, String, Text, JSON
+from sqlalchemy import JSON, ForeignKey, Index, Integer, String, Text, UniqueConstraint
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -9,12 +9,18 @@ from app.database import Base
 
 class TestCase(Base):
     __tablename__ = "test_cases"
+    __table_args__ = (
+        Index("ix_test_cases_project_id", "project_id"),
+        Index("ix_test_cases_user_story_id", "user_story_id"),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
     )
     project_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False
+        UUID(as_uuid=True),
+        ForeignKey("projects.id", ondelete="CASCADE"),
+        nullable=False,
     )
     user_story_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True),
@@ -30,8 +36,10 @@ class TestCase(Base):
         "UserStory", back_populates="test_cases"
     )
     steps: Mapped[list["TestStep"]] = relationship(
-        "TestStep", back_populates="test_case", cascade="all, delete-orphan",
-        order_by="TestStep.step_order"
+        "TestStep",
+        back_populates="test_case",
+        cascade="all, delete-orphan",
+        order_by="TestStep.step_order",
     )
     runs: Mapped[list["TestRun"]] = relationship(  # noqa: F821
         "TestRun", back_populates="test_case", cascade="all, delete-orphan"
@@ -40,6 +48,10 @@ class TestCase(Base):
 
 class TestStep(Base):
     __tablename__ = "test_steps"
+    __table_args__ = (
+        UniqueConstraint("test_case_id", "step_order", name="uq_test_steps_case_order"),
+        Index("ix_test_steps_test_case_id", "test_case_id"),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, default=uuid.uuid4

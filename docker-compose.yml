@@ -1,0 +1,120 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: testpilot-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: agenttest
+      POSTGRES_PASSWORD: agenttest
+      POSTGRES_DB: agenttest
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agenttest -d agenttest"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - testpilot
+
+  redis:
+    image: redis:7-alpine
+    container_name: testpilot-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - testpilot
+
+  backend:
+    build:
+      context: ./test-pilot-be
+    container_name: testpilot-backend
+    restart: unless-stopped
+    command: uv run uvicorn app.main:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: postgresql+asyncpg://agenttest:agenttest@postgres:5432/agenttest
+      DB_SSL_REQUIRE: "false"
+      CREATE_TABLES_ON_STARTUP: "true"
+      REDIS_URL: redis://redis:6379/0
+      LOG_LEVEL: INFO
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      LLM_MODEL: ${LLM_MODEL:-gemini-flash-latest}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - testpilot
+
+  runner:
+    build:
+      context: ./test-pilot-be
+    container_name: testpilot-runner
+    restart: unless-stopped
+    command: uv run python -m app.runner
+    environment:
+      DATABASE_URL: postgresql+asyncpg://agenttest:agenttest@postgres:5432/agenttest
+      DB_SSL_REQUIRE: "false"
+      REDIS_URL: redis://redis:6379/0
+      LOG_LEVEL: INFO
+      RUNNER_POLL_INTERVAL_SECONDS: "2"
+      BROWSER_RUNTIME_MODE: ${BROWSER_RUNTIME_MODE:-docker}
+      BROWSER_RUNTIME_IMAGE: ${BROWSER_RUNTIME_IMAGE:-browserless/chrome:latest}
+      BROWSER_RUNTIME_NETWORK: testpilot-net
+      BROWSER_CDP_PORT: ${BROWSER_CDP_PORT:-3000}
+      AGENT_BROWSER_REMOTE_ENV_VAR: ${AGENT_BROWSER_REMOTE_ENV_VAR:-AGENT_BROWSER_CDP_URL}
+      AGENT_BROWSER_CMD: agent-browser
+      AGENT_BROWSER_COMMAND_TIMEOUT_SECONDS: "60"
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      LLM_MODEL: ${LLM_MODEL:-gemini-flash-latest}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      backend:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    network_mode: service:backend
+
+  frontend:
+    build:
+      context: ./test-pilot-fe
+    container_name: testpilot-frontend
+    restart: unless-stopped
+    command: npm run dev -- --host 0.0.0.0
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./test-pilot-fe:/app
+      - frontend_node_modules:/app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - testpilot
+
+volumes:
+  postgres_data:
+  frontend_node_modules:
+
+networks:
+  testpilot:
+    name: testpilot-net

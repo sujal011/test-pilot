@@ -47,4 +47,5 @@ async def generate_tests_for_story(
         tc_full = await tc_service.get_test_case_with_steps(tc.id)
         saved.append(TestCaseRead.model_validate(tc_full))
 
+    await db.commit()
     return GenerateTestsResponse(test_cases=saved)
