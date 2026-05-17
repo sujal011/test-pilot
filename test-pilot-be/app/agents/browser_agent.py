@@ -42,7 +42,9 @@ Rules:
 3. If a step says "verify" or "assert", use assert-visible or get text to confirm.
 4. Build sub-page URLs using the base URL, e.g. {base_url}/login, {base_url}/dashboard.
 5. If a command fails, retry once with an alternative selector before giving up.
-6. After each action briefly state what happened.
+6. Use direct local agent-browser CLI actions through the provided tools. Do not
+   assume a sandboxed browser-control environment or ask for sandboxed execution.
+7. After each action briefly state what happened.
 """
 
 

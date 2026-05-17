@@ -32,7 +32,7 @@ class TestRun(Base):
     ended_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
-    # manual | schedule
+    # ai | replay | manual | schedule
     trigger_type: Mapped[str] = mapped_column(
         String(20), nullable=False, default="manual"
     )

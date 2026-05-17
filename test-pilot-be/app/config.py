@@ -32,8 +32,19 @@ class Settings(BaseSettings):
     DB_POOL_RECYCLE_SECONDS: int = 300
     DB_POOL_PRE_PING: bool = True
     DB_USE_NULL_POOL: bool = False
-    DB_SSL_REQUIRE: bool = True
+    DB_SSL_REQUIRE: bool = False
     CREATE_TABLES_ON_STARTUP: bool = False
+
+    REDIS_URL: str | None = None
+    RUNNER_POLL_INTERVAL_SECONDS: float = 2.0
+    RUNNER_BATCH_SIZE: int = 1
+
+    BROWSER_RUNTIME_MODE: Literal["local", "docker"] = "local"
+    BROWSER_RUNTIME_IMAGE: str = "ghcr.io/browserless/chromium:latest"
+    BROWSER_RUNTIME_NETWORK: str | None = None
+    BROWSER_RUNTIME_START_TIMEOUT_SECONDS: int = 20
+    BROWSER_CDP_PORT: int = 3000
+    AGENT_BROWSER_REMOTE_ENV_VAR: str = "AGENT_BROWSER_CDP_URL"
 
     LOG_LEVEL: str = "INFO"
 

@@ -9,6 +9,7 @@ enabling live pair-browsing without any extra configuration.
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import os
 import shlex
 import subprocess
@@ -16,6 +17,10 @@ import sys
 from dataclasses import dataclass
 
 from app.config import settings
+
+_extra_env: contextvars.ContextVar[dict[str, str]] = contextvars.ContextVar(
+    "agent_browser_extra_env", default={}
+)
 
 
 @dataclass
@@ -44,7 +49,17 @@ def _subprocess_env() -> dict[str, str]:
     env = os.environ.copy()
     if settings.AGENT_BROWSER_STREAM_PORT:
         env["AGENT_BROWSER_STREAM_PORT"] = str(settings.AGENT_BROWSER_STREAM_PORT)
+    env.update(_extra_env.get())
     return env
+
+
+def set_agent_browser_env(env: dict[str, str]) -> contextvars.Token:
+    """Set per-run environment variables for agent-browser subprocesses."""
+    return _extra_env.set(env)
+
+
+def reset_agent_browser_env(token: contextvars.Token) -> None:
+    _extra_env.reset(token)
 
 
 async def run_cli(args: str) -> CLIResult:
